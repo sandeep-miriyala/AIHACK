@@ -329,12 +329,12 @@ export default function OcrWorkPage() {
                 sx={{
                   mt: 1,
                   p: 2,
-                  border: "2px dashed #bdbdbd",
+                  border: "2px dashed var(--c-border-bdbdbd)",
                   borderRadius: 2,
                   textAlign: "center",
-                  background: "#fafafa",
+                  background: "var(--c-bg-fafafa)",
                   cursor: "pointer",
-                  "&:hover": { borderColor: "#1976d2", background: "#f0f7ff" },
+                  "&:hover": { borderColor: "var(--c-border-1976d2)", background: "var(--c-bg-f0f7ff)" },
                 }}
                 onClick={() => fileInputRef.current?.click()}
                 onDrop={handleDrop}

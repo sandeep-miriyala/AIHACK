@@ -61,7 +61,7 @@ export default function PlatformOverview() {
         sx={{
           mb: { xs: 2.5, md: 4 },
           borderRadius: 4,
-          background: "linear-gradient(135deg,#1976d2,#42a5f5)",
+          background: "linear-gradient(135deg,var(--c-bg-1976d2),var(--c-bg-42a5f5))",
           color: "white",
         }}
       >

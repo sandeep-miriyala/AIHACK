@@ -131,7 +131,7 @@ function InstallBanner({
     <div
       className="is-4915b0f" style={{ transform: visible
           ? "translateX(-50%) translateY(0)"
-          : "translateX(-50%) translateY(120px)", transition: "transform 0.45s cubic-bezier(0.32,0.72,0,1), opacity 0.35s ease", opacity: visible ? 1 : 0, zIndex: 9999, width: "min(420px, calc(100vw - 32px))", background: "linear-gradient(135deg, #0f1923 0%, #0c1520 100%)", borderRadius: 20, boxShadow:
+          : "translateX(-50%) translateY(120px)", transition: "transform 0.45s cubic-bezier(0.32,0.72,0,1), opacity 0.35s ease", opacity: visible ? 1 : 0, zIndex: 9999, width: "min(420px, calc(100vw - 32px))", background: "linear-gradient(135deg, var(--c-bg-0f1923) 0%, var(--c-bg-0c1520) 100%)", borderRadius: 20, boxShadow:
           "0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(38,255,231,0.15), 0 0 30px rgba(38,255,231,0.08)", padding: "16px 18px", display: "flex", alignItems: "center", gap: 14, fontFamily: "'DM Sans', sans-serif" }}
     >
       {/* Glow accent */}

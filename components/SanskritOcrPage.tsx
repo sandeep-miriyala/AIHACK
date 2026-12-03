@@ -597,7 +597,7 @@ export default function SanskritOcrPage() {
               <textarea
                 value={ocrText}
                 onChange={(e) => setOcrText(e.target.value)}
-                className="is-ca67b9a" style={{ fontFamily, fontSize, lineHeight: lineSpacing, border: "1px solid #d1d5db", borderRadius: 8, padding: 12 }}
+                className="is-ca67b9a" style={{ fontFamily, fontSize, lineHeight: lineSpacing, border: "1px solid var(--c-border-d1d5db)", borderRadius: 8, padding: 12 }}
               />
 
               {/* Export Buttons */}

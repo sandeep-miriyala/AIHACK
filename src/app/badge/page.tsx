@@ -581,12 +581,12 @@ export default function AksharaNamaPage() {
           <input value={name} onChange={e=>setName(e.target.value)}
             dir={currentLang.dir}
             placeholder={currentLang.placeholder}
-            className="is-df10fbc" style={{ fontFamily:`'${font}','Noto Sans',sans-serif`, color:"#111", marginBottom:8, boxSizing:"border-box" }}
+            className="is-df10fbc" style={{ fontFamily:`'${font}','Noto Sans',sans-serif`, color: "var(--c-text-111)", marginBottom:8, boxSizing:"border-box" }}
           />
           <input value={subText} onChange={e=>setSubText(e.target.value)}
             dir={currentLang.dir}
             placeholder="Sub text (optional — role, title...)"
-            className="is-88dd4b9" style={{ fontFamily:`'${font}','Noto Sans',sans-serif`, color:"#111", boxSizing:"border-box" }}
+            className="is-88dd4b9" style={{ fontFamily:`'${font}','Noto Sans',sans-serif`, color: "var(--c-text-111)", boxSizing:"border-box" }}
           />
         </div>
 
@@ -597,7 +597,7 @@ export default function AksharaNamaPage() {
             <div>
               <p className="is-81465d3">Font</p>
               <select value={font} onChange={e=>setFont(e.target.value)}
-                className="is-06b5af5" style={{ fontFamily:`'${font}','Noto Sans',sans-serif`, background:"#fff", color:"#111", outline:"none" }}>
+                className="is-06b5af5" style={{ fontFamily:`'${font}','Noto Sans',sans-serif`, background: "var(--c-bg-fff)", color: "var(--c-text-111)", outline:"none" }}>
                 {fonts.map(f=><option key={f} value={f} style={{fontFamily:f}}>{f}</option>)}
               </select>
             </div>
@@ -636,7 +636,7 @@ export default function AksharaNamaPage() {
               <div key={c.label}>
                 <p className="is-81465d3">{c.label}</p>
                 <label className="is-7f417a0">
-                  <div className="is-7eb8927" style={{ background:c.val, border:"1.5px solid #E5E7EB", flexShrink:0 }}/>
+                  <div className="is-7eb8927" style={{ background:c.val, border: "1.5px solid var(--c-border-e5e7eb)", flexShrink:0 }}/>
                   <span className="is-5e7716a">{c.val.toUpperCase()}</span>
                   <input type="color" value={c.val} onChange={e=>c.set(e.target.value)} className="is-2de6e5e"/>
                 </label>
@@ -680,7 +680,7 @@ export default function AksharaNamaPage() {
         {/* ── Actions ── */}
         <div className="is-e4b1745">
           <button onClick={handleDownload}
-            className="is-0699e6f" style={{ background: downloaded?"#16A34A":"#111", color:"#fff", border:"none", minHeight:56, transition:"all 0.2s", boxShadow: downloaded?"0 4px 20px rgba(22,163,74,0.3)":"0 4px 20px rgba(0,0,0,0.2)" }}>
+            className="is-0699e6f" style={{ background: downloaded?"#16A34A":"#111", color: "var(--c-text-fff)", border:"none", minHeight:56, transition:"all 0.2s", boxShadow: downloaded?"0 4px 20px rgba(22,163,74,0.3)":"0 4px 20px rgba(0,0,0,0.2)" }}>
             {downloaded ? "✅ Saved to device!" : "⬇️ Download PNG — " + exportSize.w + "×" + exportSize.h}
           </button>
           <div className="is-bb5ff47">

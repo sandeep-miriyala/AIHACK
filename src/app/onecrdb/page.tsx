@@ -595,8 +595,8 @@ export default function CroreExperimentPage() {
       {/* ── Header ── */}
       <Box
         sx={{
-          bgcolor: "#ffffff",
-          borderBottom: "2px solid #000",
+          bgcolor: "var(--c-bg-ffffff)",
+          borderBottom: "2px solid var(--c-border-000)",
           py: { xs: 2, sm: 3 },
           px: { xs: 2, sm: 4 },
           position: "sticky",
@@ -605,12 +605,12 @@ export default function CroreExperimentPage() {
         }}
       >
         <Stack direction="row" alignItems="center" spacing={2}>
-          <StorageIcon sx={{ fontSize: { xs: 28, sm: 36 }, color: "#000" }} />
+          <StorageIcon sx={{ fontSize: { xs: 28, sm: 36 }, color: "var(--c-text-000)" }} />
           <Box>
             <Typography
               variant={isMobile ? "h6" : "h5"}
               fontWeight={800}
-              color="#000"
+              color="var(--c-text-000)"
               letterSpacing={-0.5}
             >
               1 Crore DB Experiment
@@ -646,7 +646,7 @@ export default function CroreExperimentPage() {
               onClick={() => setColDesignerOpen((v) => !v)}
             >
               <TuneIcon className="is-dead748" />
-              <Typography fontWeight={700} color="#fff" flex={1}>
+              <Typography fontWeight={700} color="var(--c-text-fff)" flex={1}>
                 Step 1 — Design Your Columns
               </Typography>
               {colDesignerOpen ? (
@@ -659,7 +659,7 @@ export default function CroreExperimentPage() {
             <Collapse in={colDesignerOpen}>
               <Box sx={{ p: { xs: 2, sm: 3 } }}>
                 {/* Presets */}
-                <Typography variant="caption" fontWeight={700} color="#000" mb={1} display="block">
+                <Typography variant="caption" fontWeight={700} color="var(--c-text-000)" mb={1} display="block">
                   QUICK PRESETS
                 </Typography>
                 <Stack direction="row" spacing={1} flexWrap="wrap" mb={3}>
@@ -677,7 +677,7 @@ export default function CroreExperimentPage() {
                 </Stack>
 
                 {/* Current columns */}
-                <Typography variant="caption" fontWeight={700} color="#000" mb={1} display="block">
+                <Typography variant="caption" fontWeight={700} color="var(--c-text-000)" mb={1} display="block">
                   COLUMNS ({columns.length})
                 </Typography>
                 <Stack direction="row" spacing={1} flexWrap="wrap" mb={3}>
@@ -687,11 +687,11 @@ export default function CroreExperimentPage() {
                       label={`${col.label} (${col.type})`}
                       onDelete={() => removeColumn(col.key)}
                       sx={{
-                        bgcolor: "#f5f5f5",
-                        color: "#000",
+                        bgcolor: "var(--c-bg-f5f5f5)",
+                        color: "var(--c-text-000)",
                         fontWeight: 600,
                         mb: 0.5,
-                        "& .MuiChip-deleteIcon": { color: "#000" },
+                        "& .MuiChip-deleteIcon": { color: "var(--c-text-000)" },
                       }}
                     />
                   ))}
@@ -739,11 +739,11 @@ export default function CroreExperimentPage() {
                     startIcon={<AddIcon />}
                     onClick={addColumn}
                     sx={{
-                      bgcolor: "#000",
-                      color: "#fff",
+                      bgcolor: "var(--c-bg-000)",
+                      color: "var(--c-text-fff)",
                       fontWeight: 700,
                       borderRadius: 1,
-                      "&:hover": { bgcolor: "#222" },
+                      "&:hover": { bgcolor: "var(--c-bg-222)" },
                       height: 40,
                       alignSelf: isMobile ? "flex-end" : "flex-start",
                       mt: isMobile ? 0 : 0.25,
@@ -762,7 +762,7 @@ export default function CroreExperimentPage() {
             className="is-4a545ca"
           >
             <Box className="is-b05f834">
-              <Typography fontWeight={700} color="#fff">
+              <Typography fontWeight={700} color="var(--c-text-fff)">
                 Step 2 — Insert 1 Crore Records
               </Typography>
             </Box>
@@ -785,14 +785,14 @@ export default function CroreExperimentPage() {
                   disabled={insertState === "inserting" || insertState === "done"}
                   sx={{
                     bgcolor: insertState === "done" ? "#2e7d32" : "#000",
-                    color: "#fff",
+                    color: "var(--c-text-fff)",
                     fontWeight: 800,
                     fontSize: 16,
                     borderRadius: 1,
                     py: 1.5,
                     flex: 1,
                     "&:hover": { bgcolor: insertState === "done" ? "#1b5e20" : "#222" },
-                    "&.Mui-disabled": { bgcolor: "#888", color: "#fff" },
+                    "&.Mui-disabled": { bgcolor: "var(--c-bg-888)", color: "var(--c-text-fff)" },
                   }}
                 >
                   {insertState === "idle"
@@ -813,13 +813,13 @@ export default function CroreExperimentPage() {
                       setConfirmOpen(true);
                     }}
                     sx={{
-                      borderColor: "#d32f2f",
-                      color: "#d32f2f",
+                      borderColor: "var(--c-border-d32f2f)",
+                      color: "var(--c-text-d32f2f)",
                       fontWeight: 700,
                       fontSize: 16,
                       borderRadius: 1,
                       py: 1.5,
-                      "&:hover": { bgcolor: "#fde8e8", borderColor: "#d32f2f" },
+                      "&:hover": { bgcolor: "var(--c-bg-fde8e8)", borderColor: "var(--c-border-d32f2f)" },
                     }}
                   >
                     Cancel &amp; Clear DB
@@ -853,10 +853,10 @@ export default function CroreExperimentPage() {
                 <Fade in>
                   <Box>
                     <Stack direction="row" justifyContent="space-between" mb={0.5}>
-                      <Typography variant="body2" fontWeight={700} color="#000">
+                      <Typography variant="body2" fontWeight={700} color="var(--c-text-000)">
                         {formatIndian(inserted)} / {formatIndian(TOTAL_ENTRIES)}
                       </Typography>
-                      <Typography variant="body2" color="#000">
+                      <Typography variant="body2" color="var(--c-text-000)">
                         {progress.toFixed(2)}%
                       </Typography>
                     </Stack>
@@ -866,8 +866,8 @@ export default function CroreExperimentPage() {
                       sx={{
                         height: 12,
                         borderRadius: 6,
-                        bgcolor: "#f0f0f0",
-                        "& .MuiLinearProgress-bar": { bgcolor: "#000", borderRadius: 6 },
+                        bgcolor: "var(--c-bg-f0f0f0)",
+                        "& .MuiLinearProgress-bar": { bgcolor: "var(--c-bg-000)", borderRadius: 6 },
                         mb: 2,
                       }}
                     />
@@ -909,7 +909,7 @@ export default function CroreExperimentPage() {
                           <Typography variant="caption" color="text.secondary" display="block">
                             {stat.label}
                           </Typography>
-                          <Typography fontWeight={800} fontSize={17} color="#000">
+                          <Typography fontWeight={800} fontSize={17} color="var(--c-text-000)">
                             {stat.value}
                           </Typography>
                         </Paper>
@@ -921,7 +921,7 @@ export default function CroreExperimentPage() {
                         elevation={0}
                         className="is-caffd49"
                       >
-                        <Typography variant="body2" color="#000" fontWeight={600}>
+                        <Typography variant="body2" color="var(--c-text-000)" fontWeight={600}>
                           📊 Total Duration:{" "}
                           <strong>{formatHHMMSS(endTime - startTime)}</strong> (
                           {formatDuration(endTime - startTime)}) &nbsp;|&nbsp; Avg:{" "}
@@ -936,13 +936,13 @@ export default function CroreExperimentPage() {
               )}
 
               {/* Log window */}
-              <Typography variant="caption" fontWeight={700} color="#000" mb={0.5} display="block">
+              <Typography variant="caption" fontWeight={700} color="var(--c-text-000)" mb={0.5} display="block">
                 LIVE LOG
               </Typography>
               <Box
                 sx={{
-                  bgcolor: "#fafafa",
-                  border: "1px solid #e0e0e0",
+                  bgcolor: "var(--c-bg-fafafa)",
+                  border: "1px solid var(--c-border-e0e0e0)",
                   borderRadius: 1.5,
                   p: 2,
                   height: { xs: 160, sm: 200 },
@@ -973,7 +973,7 @@ export default function CroreExperimentPage() {
                 className="is-4a545ca"
               >
                 <Box className="is-b05f834">
-                  <Typography fontWeight={700} color="#fff">
+                  <Typography fontWeight={700} color="var(--c-text-fff)">
                     Step 3 — DML Operations on IndexedDB
                   </Typography>
                 </Box>
@@ -1042,11 +1042,11 @@ export default function CroreExperimentPage() {
                           startIcon={<SearchIcon />}
                           onClick={handleCustomSelect}
                           sx={{
-                            bgcolor: "#000",
-                            color: "#fff",
+                            bgcolor: "var(--c-bg-000)",
+                            color: "var(--c-text-fff)",
                             fontWeight: 700,
                             borderRadius: 1,
-                            "&:hover": { bgcolor: "#222" },
+                            "&:hover": { bgcolor: "var(--c-bg-222)" },
                           }}
                         >
                           Query
@@ -1113,11 +1113,11 @@ export default function CroreExperimentPage() {
                         startIcon={<EditIcon />}
                         onClick={handleUpdate}
                         sx={{
-                          bgcolor: "#000",
-                          color: "#fff",
+                          bgcolor: "var(--c-bg-000)",
+                          color: "var(--c-text-fff)",
                           fontWeight: 700,
                           borderRadius: 1,
-                          "&:hover": { bgcolor: "#222" },
+                          "&:hover": { bgcolor: "var(--c-bg-222)" },
                         }}
                       >
                         Update
@@ -1148,11 +1148,11 @@ export default function CroreExperimentPage() {
                         startIcon={<DeleteIcon />}
                         onClick={() => handleDelete()}
                         sx={{
-                          bgcolor: "#d32f2f",
-                          color: "#fff",
+                          bgcolor: "var(--c-bg-d32f2f)",
+                          color: "var(--c-text-fff)",
                           fontWeight: 700,
                           borderRadius: 1,
-                          "&:hover": { bgcolor: "#b71c1c" },
+                          "&:hover": { bgcolor: "var(--c-bg-b71c1c)" },
                         }}
                       >
                         Delete
@@ -1166,7 +1166,7 @@ export default function CroreExperimentPage() {
                   {dmlLoading ? (
                     <Box className="is-34d041d">
                       <CircularProgress className="is-f0afc2a" />
-                      <Typography mt={2} color="#000">
+                      <Typography mt={2} color="var(--c-text-000)">
                         Loading records…
                       </Typography>
                     </Box>
@@ -1182,7 +1182,7 @@ export default function CroreExperimentPage() {
                     <Box>
                       <TableContainer
                         sx={{
-                          border: "1px solid #e0e0e0",
+                          border: "1px solid var(--c-border-e0e0e0)",
                           borderRadius: 1.5,
                           maxHeight: { xs: 320, sm: 480 },
                           overflowY: "auto",
@@ -1216,7 +1216,7 @@ export default function CroreExperimentPage() {
                               <TableRow
                                 key={String(row.id)}
                                 hover
-                                sx={{ "&:hover": { bgcolor: "#f9f9f9" } }}
+                                sx={{ "&:hover": { bgcolor: "var(--c-bg-f9f9f9)" } }}
                               >
                                 <TableCell className="is-e640477">
                                   {String(row.id)}
@@ -1280,7 +1280,7 @@ export default function CroreExperimentPage() {
                           >
                             <NavigateBefore />
                           </IconButton>
-                          <Typography variant="body2" fontWeight={700} color="#000" minWidth={120} textAlign="center">
+                          <Typography variant="body2" fontWeight={700} color="var(--c-text-000)" minWidth={120} textAlign="center">
                             Page {dmlPage + 1} / {totalPages}
                           </Typography>
                           <IconButton
@@ -1345,7 +1345,7 @@ export default function CroreExperimentPage() {
           <Button
             variant="contained"
             onClick={saveEdit}
-            sx={{ bgcolor: "#000", color: "#fff", fontWeight: 700, borderRadius: 1, "&:hover": { bgcolor: "#222" } }}
+            sx={{ bgcolor: "var(--c-bg-000)", color: "var(--c-text-fff)", fontWeight: 700, borderRadius: 1, "&:hover": { bgcolor: "var(--c-bg-222)" } }}
           >
             Save Changes
           </Button>
@@ -1369,7 +1369,7 @@ export default function CroreExperimentPage() {
           <Button
             variant="contained"
             onClick={confirmAction}
-            sx={{ bgcolor: "#d32f2f", color: "#fff", fontWeight: 700, borderRadius: 1, "&:hover": { bgcolor: "#b71c1c" } }}
+            sx={{ bgcolor: "var(--c-bg-d32f2f)", color: "var(--c-text-fff)", fontWeight: 700, borderRadius: 1, "&:hover": { bgcolor: "var(--c-bg-b71c1c)" } }}
           >
             Confirm
           </Button>

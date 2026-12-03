@@ -55,7 +55,7 @@ export function ToastContainer({ toasts }: ToastContainerProps) {
           key={t.id}
           style={{
             background: t.color,
-            color: "#fff",
+            color: "var(--c-text-fff)",
             padding: "10px 20px",
             borderRadius: 8,
             boxShadow: "0 4px 16px rgba(0,0,0,0.18)",

@@ -259,7 +259,7 @@ export default function AksharaChitraPage() {
                     <FontPicker language={state.language} selectedFont={state.posterFont??""} placeholder="Default font for all sections…"
                       onSelect={f=>{ set("posterFont",f); addToast(`🔤 Default: ${f.replace(/['"]/g,"").split(",")[0].trim()}`, "#4A90E2"); }} />
                     {state.posterFont && (
-                      <div className="is-f05ebca" style={{ fontFamily:state.posterFont, fontSize:15, color:"#333" }}>
+                      <div className="is-f05ebca" style={{ fontFamily:state.posterFont, fontSize:15, color: "var(--c-text-333)" }}>
                         {state.title || "Preview — AksharaTantra"}
                       </div>
                     )}

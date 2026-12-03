@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@/Styles/globals.css";
+import "@/Styles/dark-overrides.css";
+import "@/Styles/sx-colors.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Suspense } from "react";
 
@@ -10,7 +12,9 @@ import YuktaiClient from "@/components/YuktaiClient";
 import YuktaiStyleRegistry from "@/components/YuktaiStyleRegistry";
 import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@yuktishaalaa/yuktai/head";
 import { YuktaiSplash } from "@yuktishaalaa/yuktai/experience";
+import { THEME_SCRIPT } from "@/lib/theme";
 import GoToTopButton from "@/components/GoToTopButton";
+import SideRail from "@/components/SideRail";
 
 const SITE_URL = "https://aksharatantra.miriyala.in";
 const GA_ID = "G-5VRRWW655G";
@@ -61,19 +65,20 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.png", sizes: "32x32" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192" },
       { url: "/icon-512.png", sizes: "512x512" },
     ],
-    apple: [{ url: "/icon-192.png" }, { url: "/icon-512.png", sizes: "512x512" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
     other: [{ rel: "mask-icon", url: "/icon-512.png" }],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#10b981" },
-    { media: "(prefers-color-scheme: dark)", color: "#064e3b" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d1a" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -83,8 +88,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* yuktai 6: the visitor's animation choice and the splash state, before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT + SPLASH_SCRIPT }} />
+        {/* before the first paint: light / dark theme, the visitor's animation choice, the splash state */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + MOTION_SCRIPT + SPLASH_SCRIPT }} />
       </head>
       <body>
         <YuktaiSplash
@@ -102,6 +107,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* yuktai UI component styles go out with the server HTML */}
         <YuktaiStyleRegistry>
           <YuktaiClient>
+            {/* every tool as an icon on the left (wide screens) */}
+            <SideRail />
             <div id="main-content" tabIndex={-1}>
               {children}
             </div>

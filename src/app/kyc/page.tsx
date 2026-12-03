@@ -609,7 +609,7 @@ export default function AksharaKYC() {
               <div className="is-39b2332">
                 {DOC_CONFIGS.map(d=>(
                   <button key={d.id} className="kd is-27fb0b8" onClick={()=>setDocType(d.id)}
-                    style={{ background: docType===d.id?d.color:"#f8f9fa", color:      docType===d.id?"#fff":"#444", borderColor:docType===d.id?d.color:"#e0e0e0", boxShadow:  docType===d.id?`0 4px 14px ${d.color}40`:"none" }}>
+                    style={{ background: docType===d.id?d.color: "#f8f9fa", color:      docType===d.id?"#fff":"#444", borderColor:docType===d.id?d.color: "#e0e0e0", boxShadow:  docType===d.id?`0 4px 14px ${d.color}40`:"none" }}>
                     <span className="is-249bf02">{d.icon}</span>
                     <span className="is-c555934">{d.label}</span>
                   </button>
@@ -627,7 +627,7 @@ export default function AksharaKYC() {
                 ["E4","Manual Entry","Always available — 100% accurate","#E65100"],
               ].map(([num,label,desc,color])=>(
                 <div key={num} className="is-c0e2dcd">
-                  <span style={{background:color,color:"#fff",fontSize:9,fontWeight:800,padding:"2px 7px",borderRadius:6,flexShrink:0}}>{num}</span>
+                  <span style={{background:color,color: "var(--c-text-fff)",fontSize:9,fontWeight:800,padding:"2px 7px",borderRadius:6,flexShrink:0}}>{num}</span>
                   <div>
                     <p className="is-0476e56">{label}</p>
                     <p className="is-b500db8">{desc}</p>
@@ -827,7 +827,7 @@ export default function AksharaKYC() {
               const dc=getCfg(doc.docType), sc=overall(doc.fields);
               return(
                 <div key={doc.id} className="kr is-19f88e1"
-                  style={{ borderLeft:`3px solid ${activeDoc?.id===doc.id?dc.color:"#e0e0e0"}` }}>
+                  style={{ borderLeft:`3px solid ${activeDoc?.id===doc.id?dc.color: "#e0e0e0"}` }}>
                   <div className="is-b8a0b5e" onClick={()=>{setActiveDoc(doc);setTab("result");}}>
                     <div className="is-bd9db1c">
                       <span className="is-af18eac">{dc.icon}</span>

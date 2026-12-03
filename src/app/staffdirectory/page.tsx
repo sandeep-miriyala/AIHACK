@@ -9,6 +9,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+// TanStack Query: pages of employees and the department list are cached (a page
+// you saw opens again instantly), retried once, and shared (YuktaiClient provider)
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Box,
   Card,
@@ -328,7 +331,14 @@ export default function StaffDirectory() {
   const [table,        setTable]        = useState<{ label: string; value: string; count: number }[]>([]);
   const [loading,      setLoading]      = useState(true);
   const [error,        setError]        = useState("");
-  const [departments,  setDepartments]  = useState<string[]>([]);
+  const queryClient = useQueryClient();
+  // Department list (once, cached): lets the parser understand "in Engineering – Pune"
+  const { data: departments = [] } = useQuery({
+    queryKey: ["employees", "departments"],
+    queryFn: () => api<StatsResponse>("/stats", { agg: "count", groupBy: "department", limit: 200 })
+      .then((s) => s.groups.map((g) => String(g.group ?? "")).filter(Boolean)),
+    staleTime: 10 * 60_000,
+  });
   const [highlightIds, setHighlightIds] = useState<(string | number)[]>([]);
   const [activeKey,    setActiveKey]    = useState<string | null>(null);
   const [answer,       setAnswer]       = useState("");
@@ -395,7 +405,7 @@ export default function StaffDirectory() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetchPage(q);
+      const res = await queryClient.fetchQuery({ queryKey: ["employees", "page", queryKey(q)], queryFn: () => fetchPage(q), staleTime: 30_000 });
       if (id !== requestId.current) return null; // a newer request won
       const next = { rows: res.rows.map(toRow), total: res.pagination.totalRows, totalPages: res.pagination.totalPages, maxPageSize: res.pagination.maxPageSize };
       setPage(next);
@@ -407,19 +417,13 @@ export default function StaffDirectory() {
     } finally {
       if (id === requestId.current) setLoading(false);
     }
-  }, []);
+  }, [queryClient]);
 
   // Paging, page size and header sorting reload here; questions load directly
   useEffect(() => {
     if (queryKey(query) !== loadedKey.current) void load(query);
   }, [query, load]);
 
-  // Department list (once)
-  useEffect(() => {
-    api<StatsResponse>("/stats", { agg: "count", groupBy: "department", limit: 200 })
-      .then((s) => setDepartments(s.groups.map((g) => String(g.group ?? "")).filter(Boolean)))
-      .catch(() => { /* questions still work without it */ });
-  }, []);
 
   // Search all employees: wait until typing pauses, then ask the server
   useEffect(() => {
@@ -693,14 +697,14 @@ export default function StaffDirectory() {
         </Box>
 
         {/* ─── ASK THE DATA ─── */}
-        <Card sx={{ borderRadius: 4, mb: 2, p: { xs: 1.5, sm: 2 }, bgcolor: "#f0fdf4", border: "1px solid #86efac" }}>
+        <Card sx={{ borderRadius: 4, mb: 2, p: { xs: 1.5, sm: 2 }, bgcolor: "var(--c-bg-f0fdf4)", border: "1px solid var(--c-border-86efac)" }}>
           <Stack spacing={1.5}>
             <Stack direction="row" spacing={1} useFlexGap className="is-fd08d76">
               <AutoAwesomeIcon className="is-20bb596" fontSize="small" />
-              <Typography variant="body2" component="h2" color="#166534" className="is-db11729">Ask the data</Typography>
+              <Typography variant="body2" component="h2" color="var(--c-text-166534)" className="is-db11729">Ask the data</Typography>
               {query.filters.map((f) => <Chip key={f.key} label={describeFilter(f)} size="small" variant="outlined" className="is-dcab718" />)}
               {query.search && <Chip label={`search: ${query.search}`} size="small" variant="outlined" className="is-dcab718" />}
-              {highlightIds.length > 0 && <Chip label={`${highlightIds.length} highlighted`} size="small" sx={{ bgcolor: activeAction?.color ?? G, color: "#fff", fontSize: "0.7rem" }} />}
+              {highlightIds.length > 0 && <Chip label={`${highlightIds.length} highlighted`} size="small" sx={{ bgcolor: activeAction?.color ?? G, color: "var(--c-text-fff)", fontSize: "0.7rem" }} />}
               {hasState && (
                 <Button size="small" onClick={clearAll} startIcon={<CloseIcon size={14} />} className="is-966c142">Clear</Button>
               )}
@@ -720,7 +724,7 @@ export default function StaffDirectory() {
                 placeholder="e.g. salary over 1 lakh and age under 30"
                 className="is-af4660a"
               />
-              <Button type="submit" variant="contained" disabled={busy || !question.trim()} sx={{ bgcolor: G, textTransform: "none", "&:hover": { bgcolor: "#065f46" } }}>
+              <Button type="submit" variant="contained" disabled={busy || !question.trim()} sx={{ bgcolor: G, textTransform: "none", "&:hover": { bgcolor: "var(--c-bg-065f46)" } }}>
                 {busy ? "…" : "Ask"}
               </Button>
             </Stack>
@@ -733,7 +737,8 @@ export default function StaffDirectory() {
                     <Button
                       size="small" variant={isActive ? "contained" : "outlined"} startIcon={action.icon}
                       onClick={() => toggleQuickAction(action)} disabled={busy} aria-pressed={isActive}
-                      sx={{ textTransform: "none", fontSize: "0.8rem", bgcolor: isActive ? action.color : "transparent", color: isActive ? "#fff" : action.color, borderColor: action.color, "&:hover": { bgcolor: isActive ? action.color : `${action.color}15`, borderColor: action.color } }}
+                      // var(--act-…) gives each action a lighter shade in the dark theme (globals.css "SIDE RAIL" block); light uses the hex
+                      sx={{ textTransform: "none", fontSize: "0.8rem", bgcolor: isActive ? action.color : "transparent", color: isActive ? "#fff" : `var(--act-${action.key}, ${action.color})`, borderColor: `var(--act-${action.key}, ${action.color})`, "&:hover": { bgcolor: isActive ? action.color : `color-mix(in srgb, var(--act-${action.key}, ${action.color}) 12%, transparent)`, borderColor: `var(--act-${action.key}, ${action.color})` } }}
                     >
                       {action.label}
                     </Button>
@@ -810,7 +815,7 @@ export default function StaffDirectory() {
                 }
               />
               {lastRun && engine === "rust" && lastRun.engine === "ts" && (
-                <Chip size="small" label="Rust not available here, TypeScript ran" sx={{ bgcolor: "#fef3c7", color: "#78350f" }} />
+                <Chip size="small" label="Rust not available here, TypeScript ran" sx={{ bgcolor: "var(--c-bg-fef3c7)", color: "var(--c-text-78350f)" }} />
               )}
             </Stack>
             <ToggleButtonGroup
@@ -840,7 +845,7 @@ export default function StaffDirectory() {
                   {BENCH_SIZES.map((n) => <MenuItem key={n} value={n}>{fmt(n)}</MenuItem>)}
                 </TextField>
                 <TextField size="small" label="Search for" value={benchQuery} onChange={(e) => setBenchQuery(e.target.value)} />
-                <Button variant="contained" onClick={() => void runSpeedTest()} disabled={benchBusy} startIcon={<BoltIcon />} sx={{ bgcolor: G, textTransform: "none", "&:hover": { bgcolor: "#065f46" } }}>
+                <Button variant="contained" onClick={() => void runSpeedTest()} disabled={benchBusy} startIcon={<BoltIcon />} sx={{ bgcolor: G, textTransform: "none", "&:hover": { bgcolor: "var(--c-bg-065f46)" } }}>
                   {benchBusy ? "Running…" : "Run speed test"}
                 </Button>
               </Stack>

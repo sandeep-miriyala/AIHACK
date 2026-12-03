@@ -141,13 +141,13 @@ export default function UsersPage() {
               onChange={(e) => setSearch(e.target.value)}
               sx={{
                 "& .MuiOutlinedInput-root": {
-                  color: "#0f172a",
-                  "& fieldset": { borderColor: "#e2e8f0" },
-                  "&:hover fieldset": { borderColor: "#cbd5e1" },
-                  "&.Mui-focused fieldset": { borderColor: "#0f172a" },
+                  color: "var(--c-text-0f172a)",
+                  "& fieldset": { borderColor: "var(--c-border-e2e8f0)" },
+                  "&:hover fieldset": { borderColor: "var(--c-border-cbd5e1)" },
+                  "&.Mui-focused fieldset": { borderColor: "var(--c-border-0f172a)" },
                 },
-                "& .MuiInputLabel-root": { color: "#64748b" },
-                "& .MuiInputLabel-root.Mui-focused": { color: "#0f172a" }
+                "& .MuiInputLabel-root": { color: "var(--c-text-64748b)" },
+                "& .MuiInputLabel-root.Mui-focused": { color: "var(--c-text-0f172a)" }
               }}
               InputProps={{
                 startAdornment: (
@@ -187,13 +187,13 @@ export default function UsersPage() {
                       <Card
                         sx={{
                           borderRadius: 3,
-                          bgcolor: "#ffffff",
-                          border: "1px solid #e2e8f0",
+                          bgcolor: "var(--c-bg-ffffff)",
+                          border: "1px solid var(--c-border-e2e8f0)",
                           boxShadow: "0 1px 3px 0 rgba(0, 0, 0, 0.05)",
                           transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
                           "&:hover": {
                             transform: "translateY(-3px)",
-                            borderColor: "#94a3b8",
+                            borderColor: "var(--c-border-94a3b8)",
                             boxShadow: "0 10px 20px -5px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02)",
                           },
                         }}
@@ -244,10 +244,10 @@ export default function UsersPage() {
                             <Typography 
                               variant="caption" 
                               sx={{ 
-                                color: "#64748b", 
+                                color: "var(--c-text-64748b)", 
                                 fontWeight: 500,
                                 cursor: "pointer", 
-                                "&:hover": { color: "#000000" },
+                                "&:hover": { color: "var(--c-text-000000)" },
                                 transition: "color 0.15s"
                               }}
                             >

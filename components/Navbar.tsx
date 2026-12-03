@@ -15,6 +15,7 @@ import { CloseIcon } from "@yuktishaalaa/yuktai";
 import { GlobeIcon } from "@yuktishaalaa/yuktai/icons";
 import { YuktaiPreferences, useUiText } from "@yuktishaalaa/yuktai/experience";
 import ModeToggle from "@/components/home/ModeToggle";
+import ThemeToggle from "@/components/ThemeToggle";
 import { GROUP_KEY, SITE_TEXT } from "@/lib/home/uiText";
 
 // Yuktai
@@ -249,6 +250,7 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
           <div className="at-nav__tools">
             <ModeToggle />
             <YuktaiPreferences icon={<GlobeIcon size={18} aria-hidden="true" />} text={SITE_TEXT} />
+            <ThemeToggle />
           </div>
         </nav>
       )}
@@ -263,7 +265,7 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
             <Link href="/" className="at-mbar__brand"><Brand name={brand} /></Link>
             <div className="at-mbar__tools">
               <ModeToggle compact />
-              <YuktaiPreferences icon={<GlobeIcon size={18} aria-hidden="true" />} text={SITE_TEXT} />
+              <ThemeToggle />
             </div>
           </div>
 
@@ -272,6 +274,8 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
           <div className={`at-drawer${drawerOpen ? " is-open" : ""}`} aria-hidden={!drawerOpen}>
             <div className="at-drawer__head">
               <span className="at-drawer__title">Navigation</span>
+              {/* site language and animations (yuktai 6): in the drawer on phones, where the bar is short */}
+              <YuktaiPreferences icon={<GlobeIcon size={18} aria-hidden="true" />} text={SITE_TEXT} />
               <button type="button" className="at-drawer__close" onClick={() => setDrawerOpen(false)} aria-label="Close menu">
                 <CloseIcon size={22} />
               </button>

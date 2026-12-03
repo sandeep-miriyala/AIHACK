@@ -560,7 +560,7 @@ export default function AksharaKosha() {
                     <span className="is-ed3ef0d">{fmt(total,currency)}</span>
                   </div>
                   <div className="is-c850e7b">
-                    <div className="is-587c60d" style={{ width:`${(total/maxCatAmt)*100}%`, background:"#4A90E2", borderRadius:4 }}/>
+                    <div className="is-587c60d" style={{ width:`${(total/maxCatAmt)*100}%`, background: "var(--c-bg-4a90e2)", borderRadius:4 }}/>
                   </div>
                 </div>
               </div>
@@ -587,8 +587,8 @@ export default function AksharaKosha() {
               {yearlyData.map((d,i)=>(
                 <div key={i} className="is-c5c4daf">
                   <div className="is-dbb9fa4">
-                    <div className="is-8232581" style={{ height:Math.max(2,(d.income/maxYearAmt)*84), background:"#4CAF50", borderRadius:"3px 3px 0 0" }}/>
-                    <div className="is-8232581" style={{ height:Math.max(2,(d.expense/maxYearAmt)*84), background:"#EF5350", borderRadius:"3px 3px 0 0" }}/>
+                    <div className="is-8232581" style={{ height:Math.max(2,(d.income/maxYearAmt)*84), background: "var(--c-bg-4caf50)", borderRadius:"3px 3px 0 0" }}/>
+                    <div className="is-8232581" style={{ height:Math.max(2,(d.expense/maxYearAmt)*84), background: "var(--c-bg-ef5350)", borderRadius:"3px 3px 0 0" }}/>
                   </div>
                   <p className="is-5508c66">{d.month}</p>
                 </div>

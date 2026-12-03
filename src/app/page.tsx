@@ -2,275 +2,256 @@
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Home — AksharaTantra
-// The menu and the tool cards come from ONE list: navGroups in Navbar.tsx.
-// Add or rename a page there and it shows up here too.
-// All styles live in app/globals.css (section "HOME", classes hm-*).
 // Three styles, picked in the menu (lib/home/mode.ts): Chat (one question box,
-// the default), Voice (ask by speaking) and Classic (this page's hero). The tool
-// sections below are the same in all three, so search engines see them too.
+// the default), Voice (ask by speaking) and Classic (the hero below). The
+// sections under them are the same in all three, so search engines see them.
+//   • What the project stands for (preserve · include · private)
+//   • Find a tool: every tool, on TanStack Table (components/home/ToolExplorer)
+//   • Powered by YuktAI 6: every part of the framework, and every icon
+//   • How it works, what it is built with, and why TanStack (Query, Table, Virtual)
+// Styles: Styles/globals.css section "LANDING" (classes lp-*), theme tokens only,
+// so light and dark both work.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useState } from "react";
 import Link from "next/link";
-import Navbar, { navGroups, type NavItem } from "@/components/Navbar";
+import Navbar from "@/components/Navbar";
 import { homeJsonLd, jsonLdScript } from "@/lib/json-ld";
 import { Reveal } from "@yuktishaalaa/yuktai/experience";
+import { ArrowRightIcon, ExternalIcon } from "@yuktishaalaa/yuktai/icons";
+import type { IconName } from "@yuktishaalaa/yuktai/icons";
 import { useHomeMode } from "@/lib/home/mode";
+import { TOOLS } from "@/lib/home/tools";
 import AskChat from "@/components/home/AskChat";
 import AskVoice from "@/components/home/AskVoice";
+import ToolExplorer from "@/components/home/ToolExplorer";
+import YuktaiFeatures from "@/components/home/YuktaiFeatures";
+import IconWall from "@/components/home/IconWall";
+import YIcon from "@/components/home/YIcon";
 
-import { ArrowRightIcon, ExternalIcon, SpeakerIcon, StopIcon } from "@yuktishaalaa/yuktai/icons";
-
-const YUKTAI = {
-  version: "6.0.4",
+const LINKS = {
   docs: "https://sandeep-miriyala.github.io/yuktai/",
-  demo: "https://sandeep-miriyala.github.io/yuktai/vanilla/",
-  github: "https://github.com/sandeep-miriyala/yuktai",
+  github: "https://github.com/sandeep-miriyala/AIHACK",
+  yuktai: "https://github.com/sandeep-miriyala/yuktai",
   npm: "https://www.npmjs.com/package/@yuktishaalaa/yuktai",
   xerj: "https://hub.xerj.org/contributors/sandeepmiriyala03",
   badge: "/api/xerj-badge", // same-origin copy of the XERJ badge (the site's COEP header blocks other origins)
 };
 
-// ── Card details for each Navbar link (keyed by href) ────────
-// tone = colour of the icon and tagline, see .hm-tone--* in globals.css (all pass 4.5:1)
-type Tone = "green" | "indigo" | "violet" | "amber" | "pink" | "sky" | "slate";
-type Info = { tagline: string; desc: string; tags: string[]; tone: Tone; badge?: string };
+const PILLARS: { icon: IconName; title: string; text: string }[] = [
+  { icon: "book", title: "Preserve", text: "Old books, palm-leaf manuscripts and handwritten letters become searchable, editable text before the paper is gone." },
+  { icon: "accessibility", title: "Include", text: "Every tool works with a keyboard, a screen reader and your voice. Text is read aloud; menus come in 7 languages." },
+  { icon: "lock", title: "Keep it private", text: "Photos, PDFs and questions stay on your device. No sign-up, no API keys, no upload to an AI service." },
+];
 
-const INFO: Record<string, Info> = {
-  // Yuktai
-  "/staffdirectory": { tagline: "agentic data grid",          desc: "Ask your data in plain English: filters, totals, unusual rows and multi-step tasks, over lakhs of rows.", tags: ["plain English", "voice", "WebMCP"], tone: "green", badge: "v6" },
-  "/yuktai":         { tagline: "open-source toolkit",        desc: "Accessibility fixes, in-browser RAG, small AI agents, the agentic grid and 163 icons, for Next.js, React and plain HTML.", tags: ["0 API keys", "163 icons", "npm"], tone: "green" },
-  // Vision AI
-  "/aksharadrishti": { tagline: "multilingual image OCR",     desc: "Mix English with any Indic or world script in one scan.",                                               tags: ["34+ languages", "Noto fonts", "PNG"], tone: "indigo" },
-  "/OCR":            { tagline: "text from any image",        desc: "Photograph a book or document and get the text back in 34+ languages.",                                 tags: ["34+ languages", "offline", "PDF"],   tone: "green" },
-  "/ocreng":         { tagline: "handwriting reader",         desc: "Read handwritten Devanagari, Telugu and Tamil with transformer models.",                               tags: ["handwriting", "TrOCR", "Indic"],     tone: "violet" },
-  "/upload":         { tagline: "bulk digitization",          desc: "Run whole scanned books page by page and get structured text out.",                                     tags: ["multi-page", "archive", "chapters"], tone: "amber" },
-  // Language AI
-  "/voice":          { tagline: "text to speech",             desc: "Turn any text into natural audio in 30+ languages, right in the browser.",                             tags: ["30+ voices", "offline", "download"], tone: "pink" },
-  "/Sanskrit":       { tagline: "akshara-by-akshara reader",  desc: "Read Sanskrit with transliteration, meanings and pronunciation.",                                       tags: ["transliteration", "audio"],          tone: "green" },
-  "/vedha":          { tagline: "vedic text digitizer",       desc: "OCR for Sanskrit and Vedic manuscripts, with pitch accents marked.",                                    tags: ["accents", "HTML export"],            tone: "violet", badge: "new" },
-  "/kosha":          { tagline: "word explorer",              desc: "Look up meanings across Sanskrit, Telugu, Hindi and more.",                                             tags: ["cross-language", "offline"],         tone: "sky" },
-  // Create
-  "/posters":        { tagline: "poster maker",               desc: "Design posters in 40+ languages with custom fonts and QR codes.",                                       tags: ["40+ languages", "QR", "print"],      tone: "sky", badge: "new" },
-  "/badge":          { tagline: "certificate maker",          desc: "Make and print certificates from your own templates.",                                                  tags: ["templates", "bulk", "PDF"],          tone: "pink" },
-  "/ebook":          { tagline: "e-book maker",               desc: "Turn documents into e-books ready to share or download.",                                               tags: ["formats", "cover"],                  tone: "green" },
-  "/calendarpage":   { tagline: "panchanga planner",          desc: "A personal planner with Tithi and Nakshatra next to your events.",                                      tags: ["panchanga", "offline"],              tone: "slate", badge: "new" },
-  "/Media":          { tagline: "photo library",              desc: "Browse a curated collection of Indic cultural photographs.",                                            tags: ["tagged", "search"],                  tone: "amber" },
-};
+const STEPS: { icon: IconName; title: string; text: string }[] = [
+  { icon: "image", title: "A page", text: "Photo, scan, PDF or handwriting, in any of 34+ languages." },
+  { icon: "documentScanner", title: "Read it", text: "Tesseract and TrOCR run in your browser (WebAssembly, ONNX)." },
+  { icon: "text", title: "Clean text", text: "Unicode text you can edit, search, copy and save." },
+  { icon: "speaker", title: "Use it", text: "Hear it, make a book or a poster, or ask questions of it." },
+];
 
-const GROUP_INTRO: Record<string, string> = {
-  "Yuktai":      "Small AI agents that work on your data and pages.",
-  "Vision AI":   "AI that reads printed pages, photos and handwriting.",
-  "Language AI": "AI that speaks, reads and explains Indic text.",
-  "Create":      "Turn your text into posters, certificates and books.",
-};
+const STACK: { name: string; why: string }[] = [
+  { name: "Next.js 16 + React 19", why: "pages, routing and the installable app (PWA)" },
+  { name: "YuktAI 6", why: "UI components, icons, assistant, Ask page, data grid" },
+  { name: "TanStack Query", why: "API data: cached, retried, shared between parts of a page" },
+  { name: "TanStack Table", why: "the tool finder above: search, filters, sorting" },
+  { name: "TanStack Virtual", why: "the icon wall: hundreds of icons scroll smoothly, only visible rows are drawn" },
+  { name: "Rust → WebAssembly", why: "fast search in the grid and in Ask, on the device" },
+  { name: "Tesseract.js, Transformers.js", why: "OCR and handwriting models in the browser" },
+  { name: "Python FastAPI + Neon", why: "the one server part: 10 lakh employee rows for the grid demo" },
+];
 
-const TOTAL_TOOLS = navGroups.reduce((n, g) => n + g.items.length, 0);
-const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
+const MENU_COUNT = TOOLS.filter((t) => t.inMenu).length;
 
-// ════════════════════════════════════════════════════════════════════════
-// Hear a welcome (browser speech, nothing sent anywhere)
-// ════════════════════════════════════════════════════════════════════════
-function SpeechWelcome() {
-  const [speaking, setSpeaking] = useState(false);
-  const speak = () => {
-    if (typeof window === "undefined" || !window.speechSynthesis) return;
-    const hour = new Date().getHours();
-    const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-    const msg = new SpeechSynthesisUtterance(`${greeting}! Welcome to AksharaTantra, a free AI platform for reading, digitizing and speaking Indian languages.`);
-    msg.lang = "en-IN"; msg.rate = 0.92;
-    msg.onend = () => setSpeaking(false);
-    speechSynthesis.cancel(); speechSynthesis.speak(msg);
-    setSpeaking(true);
-  };
-  const stop = () => { speechSynthesis.cancel(); setSpeaking(false); };
-  return (
-    <button type="button" className="hm-link-btn" onClick={speaking ? stop : speak} aria-pressed={speaking}>
-      {speaking ? <StopIcon size={18} /> : <SpeakerIcon size={18} />}
-      {speaking ? "Stop" : "Hear a welcome"}
-    </button>
-  );
-}
-
-// ════════════════════════════════════════════════════════════════════════
-// Tool card (one per Navbar link)
-// ════════════════════════════════════════════════════════════════════════
-function ToolCard({ item }: { item: NavItem }) {
-  const info: Info = INFO[item.href] ?? { tagline: "", desc: "", tags: [], tone: "slate" };
-  const Icon = item.icon;
-  return (
-    <Link href={item.href} className={`hm-tool hm-tone--${info.tone}`}>
-      <span className="hm-tool__top">
-        <span className="hm-tool__icon" aria-hidden><Icon className="ico-20" /></span>
-        {info.badge && <span className="hm-tool__badge">{info.badge}</span>}
-      </span>
-      <span className="hm-tool__title">{item.label}</span>
-      {info.tagline && <span className="hm-tool__tag">{info.tagline}</span>}
-      {info.desc && <span className="hm-tool__desc">{info.desc}</span>}
-      <span className="hm-tool__foot">
-        <span className="hm-tool__chips">{info.tags.map((t) => <span key={t}>{t}</span>)}</span>
-        <ArrowRightIcon size={18} className="hm-tool__arrow" />
-      </span>
-    </Link>
-  );
-}
-
-// ════════════════════════════════════════════════════════════════════════
-// Page
-// ════════════════════════════════════════════════════════════════════════
 export default function HomePage() {
-  const { mode } = useHomeMode();
+  const { mode, setMode } = useHomeMode();
+  const go = (m: "chat" | "voice") => { setMode(m); window.scrollTo({ top: 0 }); };
   return (
     <>
       <title>AksharaTantra · read, digitize and speak Indian languages</title>
       {/* Structured data for search engines and AI agents (lib/json-ld.ts) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(homeJsonLd()) }} />
-      <style>{`.hm-xerj{display:inline-flex;align-items:center;min-height:44px;margin-top:14px}.hm-xerj img{display:block;height:28px;width:auto}.hm-xerj:focus-visible{outline:3px solid var(--brand-bright);outline-offset:3px}.hm-btn svg,.hm-link-btn svg{flex-shrink:0}`}</style>
       <Navbar />
 
-      <main className="hm">
+      <main className="lp">
         {/* ═══════════ CHAT / VOICE (the menu's Chat | Classic | Voice) ═══════════ */}
         {mode === "chat" && (
-          <section className="hm-wrap at-ask-wrap" aria-label="Ask AksharaTantra">
+          <section className="lp-wrap at-ask-wrap" aria-label="Ask AksharaTantra">
             <AskChat />
           </section>
         )}
         {mode === "voice" && (
-          <section className="hm-wrap at-ask-wrap" aria-label="Ask AksharaTantra by voice">
+          <section className="lp-wrap at-ask-wrap" aria-label="Ask AksharaTantra by voice">
             <AskVoice />
           </section>
         )}
 
         {/* ═══════════ HERO (Classic) ═══════════ */}
         {mode === "classic" && (
-        <section className="hm-hero">
-          <div className="hm-wrap hm-hero__grid">
-            <div>
-              <p className="hm-status"><span className="hm-pulse" aria-hidden /> runs in your browser · free · open source</p>
-              <h1 className="hm-h1">
-                Read, digitize and speak <span className="hm-h1__accent">Indian languages.</span>
-              </h1>
-              <p className="hm-lead">
-                AksharaTantra is a set of small AI tools for old books, handwriting, posters and data, from Sanskrit
-                manuscripts to handwritten notes. No sign-up, no API keys. Built in free time, in the open.
-              </p>
-              <div className="hm-actions">
-                <Link href="/staffdirectory" className="hm-btn hm-btn--ink">Try Yuktai Grid <ArrowRightIcon size={18} /></Link>
-                <Link href="/upload" className="hm-btn hm-btn--line">Start digitizing</Link>
-                <SpeechWelcome />
+          <section className="lp-hero">
+            <div className="lp-wrap lp-hero__grid">
+              <div>
+                <p className="lp-pill"><span className="lp-pill__dot" aria-hidden="true" /> free · open source · runs in your browser</p>
+                <h1 className="lp-h1">
+                  Every Indian script, <span className="lp-h1__accent">readable</span> by people and machines.
+                </h1>
+                <p className="lp-lead">
+                  AksharaTantra turns printed pages, palm-leaf manuscripts and handwriting in Telugu, Sanskrit, Hindi, Tamil
+                  and 30 more languages into text you can search, hear and share, right on your device.
+                </p>
+                <div className="lp-actions">
+                  <Link href="/OCR" className="lp-btn lp-btn--primary">Read a page <ArrowRightIcon size={18} aria-hidden="true" /></Link>
+                  <button type="button" className="lp-btn" onClick={() => go("chat")}>Ask in Chat</button>
+                  <button type="button" className="lp-btn" onClick={() => go("voice")}>Ask by Voice</button>
+                </div>
+                <p className="lp-shown">Shown at Bhashini Hackathon 2026 · UN Open Source Week 2026</p>
               </div>
-              <p className="hm-shown">Shown at Bhashini Hackathon 2026 · UN Open Source Week 2026</p>
-            </div>
 
-            {/* What you can do — written like a session log */}
-            <figure className="hm-console" aria-label="What you can do here">
-              <figcaption className="hm-console__bar">
-                <span className="hm-console__dots" aria-hidden><i /><i /><i /></span>
-                <span>aksharatantra</span>
-              </figcaption>
-              <ol className="hm-console__log">
-                <li><span className="hm-k">scan</span> a photo of a page <span className="hm-r">→ text in 34+ languages</span></li>
-                <li><span className="hm-k">read</span> handwritten Telugu <span className="hm-r">→ editable text</span></li>
-                <li><span className="hm-k">ask</span> “anything unusual?” <span className="hm-r">→ outliers in your data</span></li>
-                <li><span className="hm-k">speak</span> <span lang="te">నమస్కారం</span> <span className="hm-r">→ audio you can download</span></li>
-                <li><span className="hm-k">make</span> a poster in <span lang="hi">हिन्दी</span> <span className="hm-r">→ print-ready PNG</span></li>
-              </ol>
-              <p className="hm-console__foot">everything stays on your device</p>
-            </figure>
-          </div>
-        </section>
+              {/* A page, read: the idea of the project in one picture */}
+              <figure className="lp-demo" aria-label="Example: a Telugu line read from a scanned page">
+                <div className="lp-demo__scan">
+                  <span className="lp-demo__label"><YIcon name="image" size={16} /> scanned page</span>
+                  <p className="lp-demo__ink" lang="te">శ్రీరామ రక్షా సర్వ జగద్రక్షా</p>
+                  <span className="lp-demo__beam" aria-hidden="true" />
+                </div>
+                <div className="lp-demo__arrow" aria-hidden="true"><YIcon name="arrowDown" size={22} /></div>
+                <div className="lp-demo__out">
+                  <span className="lp-demo__label"><YIcon name="text" size={16} /> text · Telugu · 99%</span>
+                  <p lang="te">శ్రీరామ రక్షా సర్వ జగద్రక్షా</p>
+                  <div className="lp-demo__row">
+                    <span><YIcon name="speaker" size={16} /> Listen</span>
+                    <span><YIcon name="copy" size={16} /> Copy</span>
+                    <span><YIcon name="book" size={16} /> E-book</span>
+                  </div>
+                </div>
+                <figcaption>0 bytes uploaded · works offline</figcaption>
+              </figure>
+            </div>
+          </section>
         )}
 
-        {/* ═══════════ NUMBERS ═══════════ */}
-        <ul className="hm-numbers hm-wrap" aria-label="At a glance">
-          <li><b>{TOTAL_TOOLS}</b><span>tools</span></li>
-          <li><b>34+</b><span>languages</span></li>
-          <li><b>0</b><span>API keys</span></li>
-          <li><b>0</b><span>sign-ups</span></li>
-        </ul>
-
-        {/* ═══════════ YUKTAI GRID ═══════════ */}
+        {/* ═══════════ WHAT IT STANDS FOR ═══════════ */}
         <Reveal>
-        <section className="hm-wrap hm-section" aria-labelledby="grid">
-          <p className="hm-label">featured · yuktai v{YUKTAI.version}</p>
-          <div className="hm-feature">
-            <div>
-              <h2 id="grid" className="hm-h2">Talk to your data instead of building filters.</h2>
-              <p className="hm-text">
-                Yuktai Grid is an accessible data grid with an assistant inside. Type a question; it turns the words into
-                real filters, sorting and summaries, and tells you what it did so you can check it. The demo pages through
-                10 lakh rows, with nothing sent to an AI service.
-              </p>
-              <p className="hm-text">
-                The same yuktai toolkit also works on any plain HTML page with one script tag, and comes with 163 icons
-                for Next.js, React and HTML.
-              </p>
-              <div className="hm-actions">
-                <Link href="/staffdirectory" className="hm-btn hm-btn--ink">Open the demo <ArrowRightIcon size={18} /></Link>
-                <a href={YUKTAI.demo} target="_blank" rel="noreferrer" className="hm-btn hm-btn--line">Plain HTML demo <ExternalIcon size={16} /></a>
-                <Link href="/about" className="hm-btn hm-btn--line">All yuktai features</Link>
-                <a href={YUKTAI.docs} target="_blank" rel="noreferrer" className="hm-btn hm-btn--line">yuktai docs <ExternalIcon size={16} /></a>
-              </div>
-              <a href={YUKTAI.xerj} target="_blank" rel="noreferrer" className="hm-xerj">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={YUKTAI.badge} alt="XERJ Corpus Hub contributor badge" height={28} />
-              </a>
-            </div>
-
-            <div className="hm-ask" aria-label="Example questions">
-              {[
-                { q: "salary over 1 lakh",           a: "filters the rows and shows the rule it used" },
-                { q: "average salary by department", a: "groups the rows and answers in one line" },
-                { q: "anything unusual?",            a: "flags outliers and duplicate rows" },
-              ].map((s) => (
-                <div key={s.q} className="hm-ask__row">
-                  <span className="hm-ask__q"><span className="hm-ask__caret" aria-hidden>›</span> {s.q}</span>
-                  <span className="hm-ask__a">{s.a}</span>
-                </div>
+          <section className="lp-wrap lp-section" aria-labelledby="why">
+            <p className="lp-label">what AksharaTantra stands for</p>
+            <h2 id="why" className="lp-h2">Indian languages deserve the same tools as English.</h2>
+            <p className="lp-text">
+              Most OCR, voice and AI tools work best in English and send your files to a server. AksharaTantra is a free set
+              of small tools that put Indian languages first and keep your data with you.
+            </p>
+            <ul className="lp-pillars">
+              {PILLARS.map((p) => (
+                <li key={p.title} className="lp-pillar">
+                  <span className="lp-pillar__icon"><YIcon name={p.icon} size={26} /></span>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </li>
               ))}
+            </ul>
+            <ul className="lp-numbers" aria-label="At a glance">
+              <li><b>{TOOLS.length}</b><span>tools ({MENU_COUNT} in the menu)</span></li>
+              <li><b>34+</b><span>OCR languages</span></li>
+              <li><b>7</b><span>menu languages</span></li>
+              <li><b>0</b><span>API keys or sign-ups</span></li>
+            </ul>
+          </section>
+        </Reveal>
+
+        {/* ═══════════ FIND A TOOL (TanStack Table) ═══════════ */}
+        <section id="tools" className="lp-wrap lp-section" aria-labelledby="find">
+          <p className="lp-label">all tools</p>
+          <h2 id="find" className="lp-h2">Find a tool and start.</h2>
+          <p className="lp-text">Search, pick a section or sort. Every tool works on its own: no setup, no sign-in.</p>
+          <ToolExplorer />
+        </section>
+
+        {/* ═══════════ HOW IT WORKS ═══════════ */}
+        <Reveal>
+          <section className="lp-wrap lp-section" aria-labelledby="how">
+            <p className="lp-label">how it works</p>
+            <h2 id="how" className="lp-h2">From a page to text you can use, without leaving your device.</h2>
+            <ol className="lp-steps">
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="lp-step">
+                  <span className="lp-step__n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="lp-step__icon"><YIcon name={s.icon} size={24} /></span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </Reveal>
+
+        {/* ═══════════ POWERED BY YUKTAI 6 ═══════════ */}
+        <section className="lp-band" aria-labelledby="yuktai">
+          <div className="lp-wrap lp-section">
+            <p className="lp-label">powered by yuktai 6</p>
+            <h2 id="yuktai" className="lp-h2">Every part of the YuktAI framework, working on this site.</h2>
+            <p className="lp-text">
+              YuktAI is the open-source framework behind AksharaTantra: accessible, agent-ready web apps in Indian languages.
+              Each card says where to try it here, with its guide on the YuktAI docs site.
+            </p>
+            <YuktaiFeatures />
+            <div className="lp-actions">
+              <a href={LINKS.docs} target="_blank" rel="noreferrer" className="lp-btn lp-btn--primary">YuktAI docs <ExternalIcon size={16} aria-hidden="true" /></a>
+              <Link href="/about" className="lp-btn">About yuktai, with live demos</Link>
+              <a href={LINKS.npm} target="_blank" rel="noreferrer" className="lp-btn">npm <ExternalIcon size={16} aria-hidden="true" /></a>
             </div>
           </div>
         </section>
-        </Reveal>
 
-        {/* ═══════════ ALL TOOLS (same groups as the Navbar) ═══════════ */}
-        <section id="tools" className="hm-wrap hm-section" aria-labelledby="all">
-          <p className="hm-label">all tools · {TOTAL_TOOLS}</p>
-          <h2 id="all" className="hm-h2">Pick a tool and start.</h2>
-          <p className="hm-text hm-text--narrow">The same sections as the menu above. Every tool works on its own: no setup, no sign-in.</p>
-
-          <nav className="hm-jump" aria-label="Jump to a section">
-            {navGroups.map((g, i) => (
-              <a key={g.group} href={`#${slug(g.group)}`}><span>{String(i + 1).padStart(2, "0")}</span> {g.group}</a>
-            ))}
-          </nav>
-
-          {navGroups.map((g, i) => (
-            <div key={g.group} id={slug(g.group)} className="hm-group">
-              <div className="hm-group__head">
-                <span className="hm-group__num">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="hm-group__title">{g.group}</h3>
-                {GROUP_INTRO[g.group] && <p className="hm-group__intro">{GROUP_INTRO[g.group]}</p>}
-              </div>
-              <div className="hm-tools">
-                {g.items.map((item) => <ToolCard key={item.href} item={item} />)}
-              </div>
-            </div>
-          ))}
+        <section id="icons" className="lp-wrap lp-section" aria-labelledby="icons-h">
+          <p className="lp-label">yuktai icons</p>
+          <h2 id="icons-h" className="lp-h2">One icon set for the whole site.</h2>
+          <p className="lp-text">Every icon on AksharaTantra comes from yuktai. Search them, and click one to copy it for React.</p>
+          <IconWall />
         </section>
 
+        {/* ═══════════ BUILT WITH ═══════════ */}
+        <Reveal>
+          <section className="lp-wrap lp-section" aria-labelledby="stack">
+            <p className="lp-label">built with</p>
+            <h2 id="stack" className="lp-h2">Open tools, chosen for speed and privacy.</h2>
+            <ul className="lp-stack">
+              {STACK.map((s) => (
+                <li key={s.name}><b>{s.name}</b><span>{s.why}</span></li>
+              ))}
+            </ul>
+            <details className="lp-why">
+              <summary>Why TanStack?</summary>
+              <p>
+                <b>TanStack Query</b> keeps data from our APIs in one cache: a page you saw opens again instantly, a failed
+                request is retried once, and two parts of a page asking for the same data make one request. On the Agentic
+                Grid it caches pages of employees and the department list.
+              </p>
+              <p>
+                <b>TanStack Table</b> is headless: it does searching, filtering and sorting, and leaves the look to us. The tool
+                finder above uses it, drawn as cards with yuktai icons, so it stays accessible and themed in light and dark.
+              </p>
+              <p>
+                <b>TanStack Virtual</b> draws only the rows you can see. The icon wall below has every yuktai icon in one
+                scroll box, and the page stays fast on a phone because the rest are not in the page until you scroll to them.
+              </p>
+              <p>All three are small, typed and headless, so they fit next to yuktai without adding a second design system.</p>
+            </details>
+          </section>
+        </Reveal>
+
         {/* ═══════════ CLOSING ═══════════ */}
-        <section className="hm-close">
-          <div className="hm-wrap">
-            <p className="hm-label hm-label--light">no account needed</p>
-            <h2 className="hm-close__title">Open a tool and start.</h2>
-            <p className="hm-close__text">Everything runs in your browser. Questions, bugs and ideas are welcome on GitHub.</p>
-            <div className="hm-actions hm-actions--center">
-              <Link href="/upload" className="hm-btn hm-btn--brand">Start digitizing <ArrowRightIcon size={18} /></Link>
-              <a href={YUKTAI.github} target="_blank" rel="noreferrer" className="hm-btn hm-btn--ghost-light">Yuktai on GitHub</a>
-              <a href={YUKTAI.docs} target="_blank" rel="noreferrer" className="hm-btn hm-btn--ghost-light">yuktai docs</a>
-              <a href={YUKTAI.demo} target="_blank" rel="noreferrer" className="hm-btn hm-btn--ghost-light">yuktai plain HTML demo</a>
+        <section className="lp-close">
+          <div className="lp-wrap">
+            <h2 className="lp-close__title">Open a tool and start. Nothing to install.</h2>
+            <p className="lp-close__text">Questions, bugs and ideas are welcome on GitHub. Built in personal time by Sandeep Miriyala.</p>
+            <div className="lp-actions lp-actions--center">
+              <Link href="/OCR" className="lp-btn lp-btn--primary">Read a page <ArrowRightIcon size={18} aria-hidden="true" /></Link>
+              <a href={LINKS.github} target="_blank" rel="noreferrer" className="lp-btn">AksharaTantra on GitHub</a>
+              <a href={LINKS.yuktai} target="_blank" rel="noreferrer" className="lp-btn">YuktAI on GitHub</a>
             </div>
+            <a href={LINKS.xerj} target="_blank" rel="noreferrer" className="lp-xerj">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LINKS.badge} alt="XERJ Corpus Hub contributor badge" height={28} />
+            </a>
           </div>
         </section>
       </main>
