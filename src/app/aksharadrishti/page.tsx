@@ -9,7 +9,6 @@ export const dynamic = 'force-dynamic';
 import { useState, useRef, useCallback, useEffect } from "react";
 import type { ChangeEvent } from "react";
 import Navbar from "@/components/Navbar";
-import GoToTopButton from "@/components/GoToTopButton";
 import Image from "next/image";
 
 interface LangOption {
@@ -496,7 +495,6 @@ export default function AksharaDrishtiPage() {
           </div>
         </div>
       </main>
-      <GoToTopButton />
     </>
   );
 }

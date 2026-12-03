@@ -3,7 +3,6 @@ export const dynamic = 'force-dynamic';
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import Navbar from "@/components/Navbar";
-import GoToTopButton from "@/components/GoToTopButton";
 
 import BulkOcrProcessor from "@/components/ocrEngine/BulkOcrProcessor";
 import TextCleaner from "@/components/ocrEngine/TextCleaner";
@@ -553,7 +552,6 @@ export default function OcrWorkPage() {
         </Typography>
       </Box>
 
-      <GoToTopButton />
     </>
   );
 }

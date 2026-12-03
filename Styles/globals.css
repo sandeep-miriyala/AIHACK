@@ -2917,21 +2917,21 @@ html[data-motion="off"] .at-voice-mic.is-listening { animation: none; }
 .skipLink:focus { transform: none; outline: 3px solid var(--brand-bright); outline-offset: 2px; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   FLOATING BUTTONS: ALL ON THE LEFT, one column, never on top of each other
-     24px   ✨ yuktai tools (YuktAIWrapper launcher)
-     90px   ♿ YuktAI Assistant (accessibility, colours, Ask this page)
-     156px  ↑ back to top
-   Beside them at 92px: "Online" and the Install button.
+   FLOATING BUTTONS
+     left,  24px   ✨ yuktai tools (YuktAIWrapper launcher)
+     left,  90px   ♿ YuktAI Assistant (accessibility, colours, Ask this page)
+     right, 28px   ↑ back to top (shows after 300px of scrolling)
+   Next to it at right 96px: "Online".
    ═══════════════════════════════════════════════════════════════════════════ */
 .goToTopButton, .goToTopButton.show {
-  right: auto;
-  left: calc(22px + env(safe-area-inset-left, 0px));
-  bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+  left: auto;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   width: 52px; height: 52px;
-  background: var(--surface-elevated); color: var(--foreground); border: 1px solid var(--border-strong);
+  background: var(--primary); color: var(--on-primary); border: 0;
 }
 @media (max-width: 768px) {
-  .goToTopButton, .goToTopButton.show { left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(146px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
+  .goToTopButton, .goToTopButton.show { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

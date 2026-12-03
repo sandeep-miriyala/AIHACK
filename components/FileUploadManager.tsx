@@ -2,7 +2,6 @@ import FileUpload from "@/components/FileUpload";
 import FileInfo from "@/components/FileInfo";
 import ErrorMessage from "@/components/ErrorMessage";
 import AnalysisSummary from "@/components/AnalysisSummary";
-import GoToTopButton from "@/components/GoToTopButton";
 import { useFileUpload } from "@/hooks/useFileUpload";
 
 // Languages for scanned pages (traineddata in public/tessdata)
@@ -97,7 +96,6 @@ export default function FileUploadManager() {
       {result && (
         <AnalysisSummary result={result} loading={loading} elapsedTime={elapsedTime} />
       )}
-      <GoToTopButton />
     </>
   );
 }

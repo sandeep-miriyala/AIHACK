@@ -3,7 +3,6 @@ export const dynamic = 'force-dynamic';
 
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
-import GoToTopButton from "@/components/GoToTopButton";
 import "@/Styles/globals.css";
 import SanskritOcrPage from "@/components/SanskritOcrPage";
 
@@ -36,7 +35,6 @@ export default function UploadPage() {
           </section>
         )}
       </main>
-      <GoToTopButton />
     </>
   );
 }

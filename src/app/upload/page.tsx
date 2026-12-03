@@ -5,7 +5,6 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Instructions from "@/components/Instructions";
 import FileUploadManager from "@/components/FileUploadManager";
-import GoToTopButton from "@/components/GoToTopButton";
 import "@/Styles/globals.css";
 import WorkflowViewer from "@/components/WorkflowViewer";
 
@@ -77,7 +76,6 @@ export default function Upload() {
           )}
         </section>
       </main>
-      <GoToTopButton />
     </>
   );
 }

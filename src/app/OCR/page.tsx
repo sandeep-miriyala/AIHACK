@@ -2,7 +2,6 @@
 
 import Dynamic from "next/dynamic"; // Import dynamic
 import Navbar from "@/components/Navbar";
-import GoToTopButton from "@/components/GoToTopButton";
 import "@/Styles/globals.css";
 
 // 🚀 FIX: Dynamically import the AI-heavy component and disable SSR.
@@ -187,7 +186,6 @@ export default function UploadPage() {
         </section>
       </main>
 
-      <GoToTopButton />
     </>
   );
 }

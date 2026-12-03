@@ -9,7 +9,6 @@ export const dynamic = 'force-dynamic';
 
 import { useState, useEffect, useCallback } from "react";
 import Navbar from "@/components/Navbar";
-import GoToTopButton from "@/components/GoToTopButton";
 import { Add as AddIcon } from "../../lib/yuktai-icons";
 import { Delete as DeleteIcon } from "../../lib/yuktai-icons";
 import { Edit as EditIcon } from "../../lib/yuktai-icons";
@@ -607,7 +606,6 @@ export default function CalendarPage() {
         />
       )}
 
-      <GoToTopButton />
     </>
   );
 }
