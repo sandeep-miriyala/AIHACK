@@ -164,15 +164,15 @@ export const PAGES: SitePage[] = [
     summary: "A video walkthrough of AksharaTantra showing multilingual OCR and the other tools in use.",
   },
   // ── More (working pages that are not in the menu) ──
-  { href: "/rupantarcode", title: "RupantarCode", group: "More", listed: false, tagline: "Any code to Python", summary: "Convert Java, C#, JavaScript, TypeScript and SQL Server code to Python, offline, and download the .py file." },
-  { href: "/smsparser", title: "SMS Parser", group: "More", listed: false, tagline: "Bank SMS to CSV", summary: "Paste one or many bank SMS messages and see debits, credits and transfers parsed, with CSV export. Runs in the browser." },
-  { href: "/codeagent", title: ".NET Code Review", group: "More", listed: false, tagline: "Local rules only", summary: "Review .NET (C#) code against local rules in the browser, without sending code anywhere." },
-  { href: "/kyc", title: "AksharaKYC", group: "More", listed: false, tagline: "Document details reader", summary: "Read details from identity documents in the browser for KYC forms. Images stay on your device." },
-  { href: "/chess", title: "Chess", group: "More", listed: false, tagline: "Play chess", summary: "Play chess in the browser." },
-  { href: "/ipl", title: "IPL", group: "More", listed: false, tagline: "Cricket game", summary: "A cricket game drawn on canvas in the browser." },
-  { href: "/onecrdb", title: "OCR Database", group: "More", listed: false, tagline: "Saved OCR results", summary: "Browse and manage OCR results saved in this browser." },
-  { href: "/Ocrwork", title: "OCR Workbench", group: "More", listed: false, tagline: "OCR experiments", summary: "An OCR workbench for trying settings and languages on your images." },
-  { href: "/user", title: "User Directory", group: "More", listed: false, tagline: "Directory demo", summary: "A searchable user directory demo." },
+  { href: "/rupantarcode", title: "RupantarCode", group: "More", listed: true, tagline: "Any code to Python", summary: "Convert Java, C#, JavaScript, TypeScript and SQL Server code to Python, offline, and download the .py file." },
+  { href: "/smsparser", title: "SMS Parser", group: "More", listed: true, tagline: "Bank SMS to CSV", summary: "Paste one or many bank SMS messages and see debits, credits and transfers parsed, with CSV export. Runs in the browser." },
+  { href: "/codeagent", title: ".NET Code Review", group: "More", listed: true, tagline: "Local rules only", summary: "Review .NET (C#) code against local rules in the browser, without sending code anywhere." },
+  { href: "/kyc", title: "AksharaKYC", group: "More", listed: true, tagline: "Document details reader", summary: "Read details from identity documents in the browser for KYC forms. Images stay on your device." },
+  { href: "/chess", title: "Chess", group: "More", listed: true, tagline: "Play chess", summary: "Play chess in the browser." },
+  { href: "/ipl", title: "IPL", group: "More", listed: true, tagline: "Cricket game", summary: "A cricket game drawn on canvas in the browser." },
+  { href: "/onecrdb", title: "OCR Database", group: "More", listed: true, tagline: "Saved OCR results", summary: "Browse and manage OCR results saved in this browser." },
+  { href: "/Ocrwork", title: "OCR Workbench", group: "More", listed: true, tagline: "OCR experiments", summary: "An OCR workbench for trying settings and languages on your images." },
+  { href: "/user", title: "User Directory", group: "More", listed: true, tagline: "Directory demo", summary: "A searchable user directory demo." },
 ];
 
 const byPath = new Map(PAGES.map((p) => [normalizePath(p.href), p]));

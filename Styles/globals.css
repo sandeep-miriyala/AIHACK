@@ -3059,3 +3059,15 @@ html[data-motion="off"] .at-voice-mic.is-listening { animation: none; }
 }
 .lp-tour__go:hover { background: var(--primary); color: var(--on-primary); text-decoration: none; }
 .lp-tour__go:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Long menus (More, Guides): two columns, scroll inside if the window is short */
+.at-dd { max-height: calc(100vh - 96px); overflow-y: auto; }
+.at-dd.is-wide.is-open { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 2px; min-width: 480px; }
+.at-dd__icon { flex-shrink: 0; display: inline-flex; width: 20px; height: 20px; color: var(--primary); }
+.at-drawer__icon { flex-shrink: 0; display: inline-flex; color: var(--primary); }
+/* 7 menu groups: names on one line; a little tighter on narrower desktops */
+.at-menu__btn { white-space: nowrap; }
+@media (max-width: 1439.98px) {
+  .at-nav { gap: 10px; padding-left: 16px; padding-right: 16px; }
+  .at-menu__btn { padding-left: 9px; padding-right: 9px; font-size: 14px; }
+}

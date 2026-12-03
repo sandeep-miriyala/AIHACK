@@ -34,7 +34,7 @@ export function prefersMarkdown(accept: string | null | undefined): boolean {
 const link = (p: SitePage) => `[${p.title}](${absoluteUrl(p.href)})`;
 
 function homeMarkdown(): string {
-  const groups = ["Yuktai", "Web Testing", "Vision AI", "Language AI", "Create"] as const;
+  const groups = ["Yuktai", "Web Testing", "Vision AI", "Language AI", "Create", "More"] as const;
   const lines: string[] = [
     `# ${SITE.name}`,
     "",
@@ -122,7 +122,7 @@ export function llmsTxt(): string {
     "Every page below also returns Markdown when requested with `Accept: text/markdown`. The tools run in the browser, so an agent can read about a tool here but needs a browser to use it.",
     "",
   ];
-  const groups = ["Yuktai", "Web Testing", "Vision AI", "Language AI", "Create"] as const;
+  const groups = ["Yuktai", "Web Testing", "Vision AI", "Language AI", "Create", "More"] as const;
   for (const g of groups) {
     lines.push(`## ${g}`, "");
     for (const p of PAGES.filter((x) => x.group === g && x.listed)) lines.push(`- ${link(p)}: ${p.tagline}. ${p.summary}`);

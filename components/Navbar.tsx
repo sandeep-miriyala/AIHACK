@@ -17,6 +17,17 @@ import { YuktaiPreferences, useUiText } from "@yuktishaalaa/yuktai/experience";
 import ModeToggle from "@/components/home/ModeToggle";
 import ThemeToggle from "@/components/ThemeToggle";
 import { GROUP_KEY, SITE_TEXT } from "@/lib/home/uiText";
+import { GUIDES } from "@/src/yuktai-docs/data/site";
+import { GuideIcon } from "@/src/yuktai-docs/components/ui/Icon";
+import { CodeRounded as CodeRoundedIcon } from "../src/lib/yuktai-icons";
+import { ListAltRounded as ListAltRoundedIcon } from "../src/lib/yuktai-icons";
+import { BugReport as BugReportIcon } from "../src/lib/yuktai-icons";
+import { AdminPanelSettings as AdminPanelSettingsIcon } from "../src/lib/yuktai-icons";
+import { GridViewRounded as GridViewRoundedIcon } from "../src/lib/yuktai-icons";
+import { BoltRounded as BoltRoundedIcon } from "../src/lib/yuktai-icons";
+import { StorageRounded as StorageRoundedIcon } from "../src/lib/yuktai-icons";
+import { Tune as TuneIcon } from "../src/lib/yuktai-icons";
+import { Groups as GroupsIcon } from "../src/lib/yuktai-icons";
 
 // Yuktai
 import { HubRounded as HubRoundedIcon } from "../src/lib/yuktai-icons";
@@ -48,6 +59,14 @@ import { FactCheckRounded as FactCheckRoundedIcon } from "../src/lib/yuktai-icon
 // Language AI (speaks and understands Indic text), Create (makes things).
 export type NavItem  = { href: string; label: string; icon: React.ElementType };
 export type NavGroup = { group: string; items: NavItem[] };
+
+// A YuktAI guide's icon, in the same shape as the other menu icons
+function guideIcon(name: (typeof GUIDES)[number]["icon"]) {
+  function Icon({ className }: { className?: string }) {
+    return <span className={className} aria-hidden="true"><GuideIcon name={name} size={20} /></span>;
+  }
+  return Icon;
+}
 
 export const navGroups: NavGroup[] = [
   {
@@ -91,6 +110,29 @@ export const navGroups: NavGroup[] = [
       { href: "/calendarpage", label: "Panchanga Calendar", icon: CalendarMonthRoundedIcon },
       { href: "/Media",        label: "Photo Gallery", icon: CollectionsRoundedIcon },
     ],
+  },
+  {
+    group: "More",
+    items: [
+      { href: "/rupantarcode", label: "RupantarCode",     icon: CodeRoundedIcon },
+      { href: "/smsparser",    label: "SMS Parser",       icon: ListAltRoundedIcon },
+      { href: "/codeagent",    label: ".NET Code Review", icon: BugReportIcon },
+      { href: "/kyc",          label: "AksharaKYC",       icon: AdminPanelSettingsIcon },
+      { href: "/onecrdb",      label: "OCR Database",     icon: StorageRoundedIcon },
+      { href: "/Ocrwork",      label: "OCR Workbench",    icon: TuneIcon },
+      { href: "/user",         label: "User Directory",   icon: GroupsIcon },
+      { href: "/chess",        label: "Chess",            icon: GridViewRoundedIcon },
+      { href: "/ipl",          label: "IPL Cricket",      icon: BoltRoundedIcon },
+    ],
+  },
+  {
+    // Every YuktAI guide (src/app/yuktai/(guides)/*), from the same list as the guides menu
+    group: "Guides",
+    items: GUIDES.map((g) => ({
+      href: g.href.replace(/\/$/, ""),
+      label: g.title.replace(/\s*\((?:new|new in [\d.]+)\)\s*$/i, ""),
+      icon: guideIcon(g.icon),
+    })),
   },
 ];
 
@@ -173,7 +215,8 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
 
   useEffect(() => {
     setMounted(true);
-    const onResize = () => setIsMobile(window.innerWidth < 1024);
+    // 7 menu groups need about 1200px; below that the drawer (☰) holds them all
+    const onResize = () => setIsMobile(window.innerWidth < 1200);
     const onScroll = () => setScrolled(window.scrollY > 10);
     const onClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenGroup(null);
@@ -228,7 +271,7 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
                     <span lang={lang}>{groupName(group.group)}</span>
                     <KeyboardArrowDownRoundedIcon className="at-menu__caret" />
                   </button>
-                  <div className={`at-dd${open ? " is-open" : ""}`} role="menu">
+                  <div className={`at-dd${open ? " is-open" : ""}${group.items.length > 8 ? " is-wide" : ""}`} role="menu">
                     {group.items.map((item) => (
                       <Link
                         key={item.href}
