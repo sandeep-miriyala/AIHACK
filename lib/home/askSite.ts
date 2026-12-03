@@ -83,7 +83,7 @@ const FACTS: Source[] = [
     title: "Who made AksharaTantra?",
     href: "/about", group: "About this site",
     tagline: "Made by Sandeep Miriyala",
-    summary: `${SITE.name} is built by Sandeep Miriyala in personal time, on the open-source yuktai toolkit. Source code: ${SITE.sourceCode}.`,
+    summary: `${SITE.name} is built by Sandeep Miriyala in personal time, on the open-source YuktAI framework (sandeep-miriyala.github.io/yuktai).`,
   },
   {
     title: "Does it work offline?",

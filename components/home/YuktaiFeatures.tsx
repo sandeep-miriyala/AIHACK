@@ -1,11 +1,11 @@
 // "Powered by YuktAI 6": every part of the framework, where to try it on this
-// site, and its guide on the YuktAI docs site. Server-safe.
+// site, and its guide (the YuktAI docs, now on this site under /yuktai/*). Server-safe.
 import Link from "next/link";
 import type { IconName } from "@yuktishaalaa/yuktai/icons";
-import { ExternalIcon } from "@yuktishaalaa/yuktai/icons";
+import { ArrowRightIcon } from "@yuktishaalaa/yuktai/icons";
 import YIcon from "./YIcon";
 
-const DOCS = "https://sandeep-miriyala.github.io/yuktai";
+const DOCS = "/yuktai";
 
 type Feature = { icon: IconName; name: string; text: string; here: string; hereHref?: string; docs: string };
 
@@ -34,9 +34,9 @@ export default function YuktaiFeatures() {
           <p className="lp-feat__text">{f.text}</p>
           <p className="lp-feat__links">
             {f.hereHref ? <Link href={f.hereHref}>Here: {f.here}</Link> : <span>Here: {f.here}</span>}
-            <a href={`${DOCS}${f.docs}`} target="_blank" rel="noreferrer" aria-label={`${f.name} guide (YuktAI docs, new tab)`}>
-              Guide <ExternalIcon size={14} aria-hidden="true" />
-            </a>
+            <Link href={f.docs === "/" ? DOCS : `${DOCS}${f.docs}`} aria-label={`${f.name} guide`}>
+              Guide <ArrowRightIcon size={14} aria-hidden="true" />
+            </Link>
           </p>
         </li>
       ))}

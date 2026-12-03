@@ -30,7 +30,6 @@ export const SITE = {
       "https://hub.xerj.org/contributors/sandeepmiriyala03",
     ],
   },
-  sourceCode: "https://github.com/sandeep-miriyala/AIHACK",
 } as const;
 
 /** Developer resources: listed in llms.txt and the homepage Markdown. */
@@ -41,7 +40,6 @@ export const DEVELOPER_RESOURCES: { title: string; url: string; desc: string }[]
   { title: "YuktAI for Python (PyPI)", url: "https://pypi.org/project/yuktai/", desc: "pip install yuktai, for Django, Flask and FastAPI" },
   { title: "YuktAI for PHP (Packagist)", url: "https://packagist.org/packages/yuktishaalaa/yuktai", desc: "composer require yuktishaalaa/yuktai, for PHP, Laravel and WordPress" },
   { title: "YuktAI on plain HTML", url: "https://sandeep-miriyala.github.io/yuktai/#start", desc: "Add yuktai to any plain HTML page with one script tag" },
-  { title: "AksharaTantra source code", url: "https://github.com/sandeep-miriyala/AIHACK", desc: "Next.js source of this site" },
   { title: "XERJ Corpus Hub: sandeepmiriyala03", url: "https://hub.xerj.org/contributors/sandeepmiriyala03", desc: "Worked references from these projects that AI coding agents can retrieve" },
 ];
 
@@ -79,9 +77,10 @@ export const PAGES: SitePage[] = [
     summary: "An overview of yuktai, the open-source toolkit behind this site: the YuktAI Assistant, an accessibility engine, page tools, in-browser RAG, small AI agents, Yuktai Grid, yuktai UI components, icons and site languages, for Next.js, React and plain HTML.",
   },
   {
-    href: "/yuktai", title: "Yuktai live demos", group: "Yuktai", listed: true,
-    tagline: "Open-source toolkit, running in your browser",
-    summary: "Live demos of the @yuktishaalaa/yuktai functions: accessibility fixes, page Q&A, agents and the grid. Every demo calls the real library in the browser, with no server and no API keys.",
+    href: "/yuktai", title: "YuktAI Guides", group: "Yuktai", listed: true,
+    tagline: "Every YuktAI module, with live demos",
+    summary: "All 18 guides from the YuktAI docs site, on this site: the YuktAI Assistant, accessibility, Ask page, data grid, grid agents, page tools, Rust engines, MiRa Telugu fonts, Shubhalekha invitations, Next.js, Python, PHP, jQuery, icons and the function playground. Every demo runs the real library in your browser, with no server and no API keys.",
+    steps: ["Pick a guide below or from the Menu on any guide page.", "Try its live demo: change the options and watch it update.", "Copy the Next.js / React or plain HTML code shown under the demo."],
   },
   // ── Web Testing ──
   {

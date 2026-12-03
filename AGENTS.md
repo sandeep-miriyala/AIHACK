@@ -36,3 +36,13 @@ Ratnalabala and VajasaneyaSandhya. Follow these when adding or changing a page.
 Files, photos and questions are processed in the browser. A page that must send
 something to a server says so on the page, before it sends.
 <!-- END:aksharatantra-module-rules -->
+
+<!-- BEGIN:aksharatantra-yuktai-guides -->
+# YuktAI guides (/yuktai/*)
+1. The 18 guides come from the YuktAI docs site (sandeep-miriyala.github.io/yuktai). Pages:
+   `src/app/yuktai/(guides)/*`; their parts: `src/yuktai-docs/*` (imports `@/src/yuktai-docs/...`).
+2. Their CSS is scoped to `.ykd`: edit `src/yuktai-docs/styles/{tokens,globals,guides}.css`, then run
+   `node scripts/scope-yuktai-docs.mjs` (writes `docs-scoped.css`). Images: `public/yuktai-docs/`.
+3. The live demos use window.yuktai (vanilla build) with `autoInit: false`, so no second ♿ / 🛠 buttons.
+4. No left sidebar on desktop: the guides menu is a dropdown at every width.
+<!-- END:aksharatantra-yuktai-guides -->

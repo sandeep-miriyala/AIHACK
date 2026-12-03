@@ -26,11 +26,11 @@ import AskVoice from "@/components/home/AskVoice";
 import ToolExplorer from "@/components/home/ToolExplorer";
 import YuktaiFeatures from "@/components/home/YuktaiFeatures";
 import IconWall from "@/components/home/IconWall";
+import GuidesGrid from "@/components/home/GuidesGrid";
 import YIcon from "@/components/home/YIcon";
 
 const LINKS = {
   docs: "https://sandeep-miriyala.github.io/yuktai/",
-  github: "https://github.com/sandeep-miriyala/AIHACK",
   yuktai: "https://github.com/sandeep-miriyala/yuktai",
   npm: "https://www.npmjs.com/package/@yuktishaalaa/yuktai",
   xerj: "https://hub.xerj.org/contributors/sandeepmiriyala03",
@@ -62,6 +62,15 @@ const STACK: { name: string; why: string }[] = [
 ];
 
 const MENU_COUNT = TOOLS.filter((t) => t.inMenu).length;
+
+// "Show me in 2 minutes": the five things to open, in order (interviews, demos)
+const TOUR: { icon: IconName; title: string; text: string; href?: string; mode?: "chat" | "voice"; cta: string }[] = [
+  { icon: "documentScanner", title: "Read a Telugu page", text: "Photo or scan in, editable text out, in 34+ languages. Nothing is uploaded.", href: "/OCR", cta: "Open Text Reader" },
+  { icon: "mic", title: "Ask by voice", text: "Speak a question, hear the answer. Search runs in Rust in the browser, answers only from this site.", mode: "voice", cta: "Try Voice mode" },
+  { icon: "grid", title: "Ask 10 lakh rows in plain English", text: "\"salary over 1 lakh in Pune\": the agentic grid turns it into filters, with WebMCP tools for AI agents.", href: "/staffdirectory", cta: "Open Agentic Grid" },
+  { icon: "accessibility", title: "Make any page accessible", text: "The ♿ button: contrast, text size, dyslexia font, read aloud and a WCAG 2.2 report, on every page.", href: "/test-your-website", cta: "Test a website" },
+  { icon: "book", title: "See the framework behind it", text: "18 YuktAI modules with live demos: Assistant, Ask page, grid agents, Rust engines, MiRa fonts, Shubhalekha.", href: "/yuktai", cta: "Open YuktAI Guides" },
+];
 
 export default function HomePage() {
   const { mode, setMode } = useHomeMode();
@@ -96,14 +105,21 @@ export default function HomePage() {
                   Every Indian script, <span className="lp-h1__accent">readable</span> by people and machines.
                 </h1>
                 <p className="lp-lead">
-                  AksharaTantra turns printed pages, palm-leaf manuscripts and handwriting in Telugu, Sanskrit, Hindi, Tamil
-                  and 30 more languages into text you can search, hear and share, right on your device.
+                  AksharaTantra reads printed pages, palm-leaf manuscripts and handwriting in Telugu, Sanskrit, Hindi, Tamil
+                  and 30 more languages, speaks them aloud and answers questions about them. Everything runs on your device,
+                  built on <Link href="/yuktai">YuktAI</Link>, an open-source framework for accessible, agent-ready apps.
                 </p>
                 <div className="lp-actions">
-                  <Link href="/OCR" className="lp-btn lp-btn--primary">Read a page <ArrowRightIcon size={18} aria-hidden="true" /></Link>
-                  <button type="button" className="lp-btn" onClick={() => go("chat")}>Ask in Chat</button>
-                  <button type="button" className="lp-btn" onClick={() => go("voice")}>Ask by Voice</button>
+                  <Link href="/OCR" className="lp-btn lp-btn--primary"><YIcon name="documentScanner" size={18} /> Read a page</Link>
+                  <a href="#tour" className="lp-btn"><YIcon name="play" size={18} /> 2-minute tour</a>
+                  <button type="button" className="lp-btn" onClick={() => go("voice")}><YIcon name="mic" size={18} /> Ask by voice</button>
                 </div>
+                <ul className="lp-proof" aria-label="At a glance">
+                  <li><b>34+</b> OCR languages</li>
+                  <li><b>{TOOLS.length}</b> tools</li>
+                  <li><b>18</b> YuktAI modules</li>
+                  <li><b>0</b> bytes uploaded</li>
+                </ul>
                 <p className="lp-shown">Shown at Bhashini Hackathon 2026 · UN Open Source Week 2026</p>
               </div>
 
@@ -129,6 +145,28 @@ export default function HomePage() {
             </div>
           </section>
         )}
+
+        {/* ═══════════ 2-MINUTE TOUR ═══════════ */}
+        <section id="tour" className="lp-wrap lp-section" aria-labelledby="tour-h">
+          <p className="lp-label">the 2-minute tour</p>
+          <h2 id="tour-h" className="lp-h2">Five things to open, in this order.</h2>
+          <p className="lp-text">Each one is a real, working tool. Open it, try it, come back.</p>
+          <ol className="lp-tour">
+            {TOUR.map((s, i) => (
+              <li key={s.title} className="lp-tour__item">
+                <span className="lp-tour__n" aria-hidden="true">{i + 1}</span>
+                <span className="lp-tour__icon"><YIcon name={s.icon} size={26} /></span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                {s.href ? (
+                  <Link href={s.href} className="lp-tour__go"><ArrowRightIcon size={16} aria-hidden="true" /> {s.cta}</Link>
+                ) : (
+                  <button type="button" className="lp-tour__go" onClick={() => go(s.mode!)}><ArrowRightIcon size={16} aria-hidden="true" /> {s.cta}</button>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
 
         {/* ═══════════ WHAT IT STANDS FOR ═══════════ */}
         <Reveal>
@@ -190,13 +228,15 @@ export default function HomePage() {
             <h2 id="yuktai" className="lp-h2">Every part of the YuktAI framework, working on this site.</h2>
             <p className="lp-text">
               YuktAI is the open-source framework behind AksharaTantra: accessible, agent-ready web apps in Indian languages.
-              Each card says where to try it here, with its guide on the YuktAI docs site.
+              Each card says where to try it here and opens its guide, with a live demo, on this site.
             </p>
             <YuktaiFeatures />
+            <h3 className="lp-h3">All 18 YuktAI guides, on this site</h3>
+            <GuidesGrid />
             <div className="lp-actions">
-              <a href={LINKS.docs} target="_blank" rel="noreferrer" className="lp-btn lp-btn--primary">YuktAI docs <ExternalIcon size={16} aria-hidden="true" /></a>
-              <Link href="/about" className="lp-btn">About yuktai, with live demos</Link>
-              <a href={LINKS.npm} target="_blank" rel="noreferrer" className="lp-btn">npm <ExternalIcon size={16} aria-hidden="true" /></a>
+              <Link href="/yuktai" className="lp-btn lp-btn--primary"><YIcon name="book" size={18} /> YuktAI Guides</Link>
+              <Link href="/about" className="lp-btn"><YIcon name="info" size={18} /> About YuktAI</Link>
+              <a href={LINKS.npm} target="_blank" rel="noreferrer" className="lp-btn"><ExternalIcon size={16} aria-hidden="true" /> npm</a>
             </div>
           </div>
         </section>
@@ -242,11 +282,11 @@ export default function HomePage() {
         <section className="lp-close">
           <div className="lp-wrap">
             <h2 className="lp-close__title">Open a tool and start. Nothing to install.</h2>
-            <p className="lp-close__text">Questions, bugs and ideas are welcome on GitHub. Built in personal time by Sandeep Miriyala.</p>
+            <p className="lp-close__text">Free, no sign-up, works offline once loaded. Built in personal time by Sandeep Miriyala.</p>
             <div className="lp-actions lp-actions--center">
-              <Link href="/OCR" className="lp-btn lp-btn--primary">Read a page <ArrowRightIcon size={18} aria-hidden="true" /></Link>
-              <a href={LINKS.github} target="_blank" rel="noreferrer" className="lp-btn">AksharaTantra on GitHub</a>
-              <a href={LINKS.yuktai} target="_blank" rel="noreferrer" className="lp-btn">YuktAI on GitHub</a>
+              <Link href="/OCR" className="lp-btn lp-btn--primary"><YIcon name="documentScanner" size={18} /> Read a page</Link>
+              <Link href="/yuktai" className="lp-btn"><YIcon name="book" size={18} /> YuktAI Guides</Link>
+              <a href={LINKS.yuktai} target="_blank" rel="noreferrer" className="lp-btn"><ExternalIcon size={16} aria-hidden="true" /> YuktAI on GitHub</a>
             </div>
             <a href={LINKS.xerj} target="_blank" rel="noreferrer" className="lp-xerj">
               {/* eslint-disable-next-line @next/next/no-img-element */}

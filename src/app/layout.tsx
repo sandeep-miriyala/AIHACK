@@ -14,7 +14,6 @@ import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@yuktishaalaa/yuktai/head";
 import { YuktaiSplash } from "@yuktishaalaa/yuktai/experience";
 import { THEME_SCRIPT } from "@/lib/theme";
 import GoToTopButton from "@/components/GoToTopButton";
-import SideRail from "@/components/SideRail";
 import ModuleFrame from "@/components/ModuleFrame";
 
 const SITE_URL = "https://aksharatantra.miriyala.in";
@@ -108,8 +107,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* yuktai UI component styles go out with the server HTML */}
         <YuktaiStyleRegistry>
           <YuktaiClient>
-            {/* every tool as an icon on the left (wide screens) */}
-            <SideRail />
             <div id="main-content" tabIndex={-1}>
               {/* the same header, width and gutters on every tool page */}
               <ModuleFrame>{children}</ModuleFrame>

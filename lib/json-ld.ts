@@ -33,7 +33,6 @@ export function homeJsonLd() {
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
         author: { "@id": `${SITE.url}/#author` },
-        codeRepository: SITE.sourceCode,
         image: `${SITE.url}/icon-512.png`,
         featureList: PAGES.filter((p) => p.listed && p.href !== "/").map((p) => `${p.title}: ${p.tagline}`),
         hasPart: PAGES.filter((p) => p.listed && p.href !== "/").map((p) => ({

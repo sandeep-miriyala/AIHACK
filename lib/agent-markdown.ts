@@ -117,7 +117,7 @@ export function llmsTxt(): string {
     "",
     `> ${SITE.description}`,
     "",
-    `Made by ${SITE.author.name} (${SITE.author.url}). Open source: ${SITE.sourceCode}`,
+    `Made by ${SITE.author.name} (${SITE.author.url}), on the open-source YuktAI framework.`,
     "",
     "Every page below also returns Markdown when requested with `Accept: text/markdown`. The tools run in the browser, so an agent can read about a tool here but needs a browser to use it.",
     "",

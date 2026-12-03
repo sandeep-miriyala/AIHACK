@@ -1,6 +1,6 @@
-import React from "react";
-import Select, { SingleValue } from "react-select";
-import type { ModeOption } from "../types/types";  // Adjust path accordingly
+// OCR mode picker: yuktai UI's Autocomplete (was react-select).
+import { Autocomplete, TextField } from "@yuktishaalaa/yuktai/ui";
+import type { ModeOption } from "../types/types";
 
 type ModeSelectProps = {
   mode: ModeOption;
@@ -9,33 +9,23 @@ type ModeSelectProps = {
   selectProps?: { inputId?: string; instanceId?: string };
 };
 
-export function ModeSelectComponent({
-  mode,
-  onModeChange,
-  modeOptions,
-  selectProps,
-}: ModeSelectProps) {
-  const handleChange = (value: SingleValue<ModeOption>) => {
-    onModeChange(value ?? null);
-  };
-
+export function ModeSelectComponent({ mode, onModeChange, modeOptions, selectProps }: ModeSelectProps) {
+  const id = selectProps?.inputId || "mode-select";
   return (
-    <div
-      className="mode-select-wrapper is-5843fe1"
-
-    >
-      <label htmlFor={selectProps?.inputId || "mode-select"}
-        className="is-27e8d1b">
+    <div className="mode-select-wrapper is-5843fe1">
+      <label htmlFor={id} className="is-27e8d1b">
         Select OCR Mode:
       </label>
       <div className="is-a7667d4">
-        <Select
+        <Autocomplete
+          id={id}
           value={mode}
-          onChange={handleChange}
           options={modeOptions}
-          inputId={selectProps?.inputId}
-          instanceId={selectProps?.instanceId}
-          isClearable={false}
+          disableClearable
+          getOptionLabel={(o: ModeOption) => o?.label ?? ""}
+          isOptionEqualToValue={(a: ModeOption, b: ModeOption) => a?.value === b?.value}
+          onChange={(_e: unknown, v: ModeOption | null) => onModeChange(v ?? null)}
+          renderInput={(params: Record<string, unknown>) => <TextField {...params} size="small" />}
         />
       </div>
     </div>

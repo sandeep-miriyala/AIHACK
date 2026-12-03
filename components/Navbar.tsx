@@ -55,6 +55,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { href: "/staffdirectory", label: "Agentic Grid",  icon: HubRoundedIcon },
       { href: "/about",         label: "About Yuktai",  icon: InfoRoundedIcon },
+      { href: "/yuktai",        label: "YuktAI Guides", icon: MenuBookRoundedIcon },
     ],
   },
   {

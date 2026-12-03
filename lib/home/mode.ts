@@ -1,13 +1,14 @@
 "use client";
-// Home page style: "chat" (one question box), "voice" (ask by speaking, hear the
-// answer) or "classic" (the usual home page). The visitor picks it in the menu;
+// Home page style: "classic" (the usual home page, the default), "chat" (one
+// question box) or "voice" (ask by speaking, hear the answer). The visitor picks it in the menu;
 // it is kept in this browser only. ?style=chat|voice|classic in the address picks
 // one for a shared link.
 import { useCallback, useSyncExternalStore } from "react";
 
 export type HomeMode = "chat" | "classic" | "voice";
 export const HOME_MODES: HomeMode[] = ["chat", "classic", "voice"];
-export const DEFAULT_MODE: HomeMode = "chat";
+// Standard browsing first; Chat and Voice are one click away in the menu
+export const DEFAULT_MODE: HomeMode = "classic";
 
 const KEY = "at-home-style";
 const listeners = new Set<() => void>();

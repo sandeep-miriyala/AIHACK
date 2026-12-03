@@ -1,6 +1,6 @@
-import React from "react";
-import Select from "react-select";
-import type { SingleValue, MultiValue } from "react-select";
+// OCR language picker: yuktai UI's Autocomplete (was react-select). Type to
+// filter the 34+ languages. One language at a time (the page uses isMulti={false}).
+import { Autocomplete, TextField } from "@yuktishaalaa/yuktai/ui";
 
 export type LangOption = {
   value: string;
@@ -9,31 +9,24 @@ export type LangOption = {
 
 type LangSelectComponentProps = {
   lang: LangOption[];
-  onLangChange: (val: SingleValue<LangOption> | MultiValue<LangOption>) => void;
+  onLangChange: (val: LangOption | LangOption[] | null) => void;
   allLangs: LangOption[];
   loading: boolean;
   isMulti: boolean;
   selectProps?: { inputId?: string; instanceId?: string };
 };
 
-export function LangSelectComponent({
-  lang,
-  onLangChange,
-  allLangs,
-  loading,
-  isMulti,
-  selectProps,
-}: LangSelectComponentProps) {
+export function LangSelectComponent({ lang, onLangChange, allLangs, loading, selectProps }: LangSelectComponentProps) {
   return (
-    <Select
-      value={lang}
-      onChange={onLangChange}
+    <Autocomplete
+      id={selectProps?.inputId}
+      value={lang[0] ?? null}
       options={allLangs}
-      isLoading={loading}
-      isMulti={isMulti}
-      inputId={selectProps?.inputId}
-      instanceId={selectProps?.instanceId}
-      closeMenuOnSelect={!isMulti}
+      loading={loading}
+      getOptionLabel={(o: LangOption) => o?.label ?? ""}
+      isOptionEqualToValue={(a: LangOption, b: LangOption) => a?.value === b?.value}
+      onChange={(_e: unknown, v: LangOption | null) => onLangChange(v)}
+      renderInput={(params: Record<string, unknown>) => <TextField {...params} size="small" placeholder="Type a language" />}
     />
   );
 }

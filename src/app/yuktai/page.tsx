@@ -9,6 +9,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import GuidesGrid from "@/components/home/GuidesGrid";
 
 import {
   // UI
@@ -226,6 +227,13 @@ export default function YuktaiFullDocs() {
       <main
         className="is-8fd4925"
       >
+        {/* ═══════════ ALL GUIDES (from the YuktAI docs site) ═══════════ */}
+        <section className="yk-guides-wrap" aria-labelledby="guides-h">
+          <h2 id="guides-h" className="at-page-title">All YuktAI guides, with live demos</h2>
+          <p className="yk-guides-lead">Every module of the YuktAI framework. Each guide has a live demo that runs in your browser and the code to copy.</p>
+          <GuidesGrid />
+        </section>
+
         {/* ═══════════ TOP CONTROLS ═══════════ */}
         <div className="is-cf31905">
           <Link href="/" className="is-adc383e">

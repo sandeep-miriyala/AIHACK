@@ -21,7 +21,7 @@ export type Tool = {
 const EXTRA: Record<string, { icon: IconName; tags: string[]; tone: Tone; badge?: string }> = {
   "/staffdirectory":    { icon: "grid", tags: ["plain English", "voice", "WebMCP", "Rust"], tone: "indigo", badge: "yuktai 6" },
   "/about":             { icon: "info", tags: ["toolkit", "icons", "agents"], tone: "indigo" },
-  "/yuktai":            { icon: "spark", tags: ["live demos", "no keys"], tone: "indigo" },
+  "/yuktai":            { icon: "book", tags: ["18 guides", "live demos", "copy the code"], tone: "indigo", badge: "new" },
   "/test-your-website": { icon: "factCheck", tags: ["59 checks", "WCAG", "PDF report"], tone: "teal", badge: "new" },
   "/aksharadrishti":    { icon: "imageSearch", tags: ["34+ languages", "mixed scripts"], tone: "saffron" },
   "/OCR":               { icon: "documentScanner", tags: ["34+ languages", "offline", "PDF"], tone: "saffron" },
