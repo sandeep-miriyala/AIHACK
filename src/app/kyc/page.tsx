@@ -578,7 +578,7 @@ export default function AksharaKYC() {
       <div className="is-120d917">
         <div>
           <p className="is-850cd78">AKSHARATANTRA · BFSI SUITE</p>
-          <h1 className="is-6644d99">🪪 AksharaKYC</h1>
+          <h2 className="at-page-title is-6644d99">🪪 AksharaKYC</h2>
           <p className="is-7536e18">
             3-Engine OCR · India-First · Free · Offline
           </p>

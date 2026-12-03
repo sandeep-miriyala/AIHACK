@@ -148,7 +148,7 @@ export default function ImageOcr() {
 
   return (
     <div className="is-2a615f8">
-      <h1>Image OCR Reader</h1>
+      <h2 className="at-page-title">Image OCR Reader</h2>
       <p>
         Upload an image and select the language to extract text. For handwritten/manual scripts, select &quot;Manual Script&quot;.
       </p>

@@ -468,7 +468,7 @@ export default function SanskritOcrPage() {
   ================================================================ */
   return (
     <div className="is-fe96b06">
-      <h1 className="is-cdd8ca0">यथाक्षरं पठनम्</h1>
+      <h2 className="at-page-title is-cdd8ca0">यथाक्षरं पठनम्</h2>
       <p className="is-2d72abf">
         AksharaTantra — Open Source Sanskrit OCR · 100% Offline · No API Keys
       </p>

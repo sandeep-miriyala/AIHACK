@@ -176,7 +176,7 @@ export default function DotnetCodeReviewPage() {
    
     <Navbar />
     <div className="is-072d81c">
-      <h1 className="is-fead68d">🧪 .NET Code Review — Local Rules Only</h1>
+      <h2 className="at-page-title is-fead68d">🧪 .NET Code Review — Local Rules Only</h2>
 
       <div
         className="is-b478ce1"

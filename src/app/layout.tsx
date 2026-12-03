@@ -15,6 +15,7 @@ import { YuktaiSplash } from "@yuktishaalaa/yuktai/experience";
 import { THEME_SCRIPT } from "@/lib/theme";
 import GoToTopButton from "@/components/GoToTopButton";
 import SideRail from "@/components/SideRail";
+import ModuleFrame from "@/components/ModuleFrame";
 
 const SITE_URL = "https://aksharatantra.miriyala.in";
 const GA_ID = "G-5VRRWW655G";
@@ -110,7 +111,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {/* every tool as an icon on the left (wide screens) */}
             <SideRail />
             <div id="main-content" tabIndex={-1}>
-              {children}
+              {/* the same header, width and gutters on every tool page */}
+              <ModuleFrame>{children}</ModuleFrame>
             </div>
             <NetworkStatusIndicator />
             <Footer />

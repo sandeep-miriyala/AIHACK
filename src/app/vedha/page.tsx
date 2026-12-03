@@ -360,7 +360,7 @@ footer{text-align:center;padding:20px;border-top:1px solid #e0e0e0;color:#777;fo
 
       <style>{`
         * { box-sizing: border-box; }
-        body { margin: 0; background: #f0ece4; }
+        .at-module__body { margin: 0; background: #f0ece4; }
         .vedha-page { min-height: 100vh; background: #f0ece4; font-family: 'Noto Sans Telugu', serif; }
         .step-card { background: #fff; border-radius: 16px; padding: 28px 24px; box-shadow: 0 2px 16px rgba(31,54,116,0.08); margin-bottom: 20px; transition: box-shadow 0.2s; }
         .step-card:hover { box-shadow: 0 4px 24px rgba(31,54,116,0.13); }
@@ -418,7 +418,7 @@ footer{text-align:center;padding:20px;border-top:1px solid #e0e0e0;color:#777;fo
       <div className="vedha-page">
         {/* Header */}
         <div className="page-header">
-          <h1 className="page-title">🕉️ వేద సంకలనం</h1>
+          <h2 className="at-page-title page-title">🕉️ వేద సంకలనం</h2>
           <p className="page-subtitle">తెలుగు వేద గ్రంథాలను డిజిటలైజ్ చేయండి — స్వర మార్కులతో</p>
         </div>
 

@@ -268,12 +268,13 @@ export default function CalendarPage() {
     <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root {
+        .at-module__body *, .at-module__body *::before, .at-module__body *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        /* scoped to the tool area (ModuleFrame), so the site theme stays on the menu and header */
+        .at-module__body {
           --green: #10b981; --ink: #0f172a; --muted: #64748b;
           --border: #f1f5f9; --bg: #fafaf9; --surface: #ffffff;
         }
-        body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+        .at-module__body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; }
 
         .cal-wrap { min-height: 100vh; background: var(--bg); padding: 80px 0 80px; }
 
@@ -397,9 +398,9 @@ export default function CalendarPage() {
         <div className="is-0a8c77e">
           <div className="is-9bb79fb">
             <CalendarMonthIcon className="is-a55610d" />
-            <h1 className="is-471df5d">
+            <h2 className="at-page-title is-471df5d">
               Personal Calendar
-            </h1>
+            </h2>
           </div>
           <p className="is-055d956">
             Your events alongside Panchanga data — Tithi, Nakshatra & Rahu Kaal. All data stays on your device.

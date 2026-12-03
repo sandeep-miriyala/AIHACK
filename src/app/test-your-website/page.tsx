@@ -249,7 +249,7 @@ export default function TestYourWebsitePage() {
     <Navbar />
     <Box component="main" sx={{ px: { xs: 2, sm: 4 }, py: { xs: 3, sm: 5 }, maxWidth: 1100, mx: "auto" }}>
       {/* HEADER */}
-      <Typography variant="h3" component="h1" fontWeight={800} sx={{ fontSize: { xs: "2rem", sm: "2.8rem" } }}>
+      <Typography variant="h3" component="h2" className="at-page-title" fontWeight={800}>
         Test your website
       </Typography>
       <Typography color="text.secondary" sx={{ mt: 1, mb: 3, fontSize: "1.05rem" }}>

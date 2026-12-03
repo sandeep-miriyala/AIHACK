@@ -687,7 +687,7 @@ export default function StaffDirectory() {
         {/* ─── HEADING ─── */}
         <Box className="is-dc2cb2d">
           <Stack direction="row" spacing={1} useFlexGap className="is-fd08d76">
-            <Typography variant="h4" component="h1" className="is-be8e63c">Yuktai Grid Demo</Typography>
+            <Typography variant="h4" component="h2" className="at-page-title is-be8e63c">Yuktai Grid Demo</Typography>
             <Chip label={`v${YUKTAI_VERSION} · Agentic AI`} size="small" className="is-8d83dc4" />
             <Chip icon={<StorageIcon />} label={loading && !page.total ? "Connecting…" : `${fmt(page.total)} employees in Neon`} size="small" variant="outlined" />
           </Stack>

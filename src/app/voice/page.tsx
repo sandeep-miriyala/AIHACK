@@ -609,8 +609,8 @@ export default function IndicAudioVideoPage() {
       <link href={FONT_LINK} rel="stylesheet" />
 
       <style>{`
-        *{box-sizing:border-box;margin:0;padding:0;}
-        body{background:#f5f6fa;}
+        .at-module__body *{box-sizing:border-box;margin:0;padding:0;}
+        .at-module__body{background:#f5f6fa;}
         .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
         .lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9ca3af;margin-bottom:8px;}
         .sel{width:100%;padding:11px 36px 11px 13px;border-radius:10px;background:#f9fafb;border:1.5px solid #e5e7eb;color:#111827;font-size:15px;font-family:inherit;appearance:none;cursor:pointer;outline:none;transition:border-color .2s;}
@@ -657,7 +657,7 @@ export default function IndicAudioVideoPage() {
           {/* Header */}
           <div className="is-86c4350">
             <div className="is-f1723ab">🎙️</div>
-            <h1 className="is-42bb9b2">AksharaTantra Voice</h1>
+            <h2 className="at-page-title is-42bb9b2">AksharaTantra Voice</h2>
             <p className="is-7e96596">33 Languages · Real Indic Audio in Video · Download Audio + Video + Image Slide</p>
           </div>
 

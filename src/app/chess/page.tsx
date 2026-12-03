@@ -442,8 +442,9 @@ export default function ChessGame() {
     <Navbar />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root {
+        /* scoped to the board area: the site's theme tokens (--surface, --border…) stay untouched */
+        .chess-wrap *, .chess-wrap *::before, .chess-wrap *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        .chess-wrap {
           --sq-light: #f0d9b5;
           --sq-dark: #b58863;
           --sq-sel: rgba(20,85,0,0.5);
@@ -460,7 +461,7 @@ export default function ChessGame() {
           --accent2: #0f3460;
           --radius: 12px;
         }
-        body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; }
+        .chess-wrap { color: var(--text); font-family: 'DM Sans', sans-serif; border-radius: 20px; }
 
         .chess-wrap {
           min-height: 100vh;
@@ -634,7 +635,7 @@ export default function ChessGame() {
       `}</style>
 
       <div className="chess-wrap">
-        <h1 className="chess-title is-56c00b6">Chess<span>.</span></h1>
+        <h2 className="at-page-title chess-title is-56c00b6">Chess<span>.</span></h2>
         <p className="is-3dc9a37">Full rules · en passant · castling · promotion</p>
 
         {/* Controls */}

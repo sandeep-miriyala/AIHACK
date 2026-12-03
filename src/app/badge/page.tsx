@@ -447,7 +447,7 @@ export default function AksharaNamaPage() {
           <div className="is-651ca08">
             <div>
               <p className="is-cc18001">AKSHARANAMA</p>
-              <h1 className="is-19891f7">Round Badge Studio</h1>
+              <h2 className="at-page-title is-19891f7">Round Badge Studio</h2>
             </div>
             <div className="is-3e22b63">
               <span className="is-c813cd4">🔒 Offline</span>

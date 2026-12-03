@@ -557,8 +557,9 @@ export default function VaniSetu() {
       <Navbar />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        :root {
+        .at-module__body *, .at-module__body *::before, .at-module__body *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        /* scoped to the tool area (ModuleFrame), so the site theme stays on the menu and header */
+        .at-module__body {
           --bg:            #FFF8F0;
           --surface:       #FFFFFF;
           --border:        #E8DDD0;
@@ -590,7 +591,7 @@ export default function VaniSetu() {
           --shadow:        0 2px 8px rgba(0,0,0,.06);
           --shadow-lg:     0 6px 24px rgba(232,98,26,.15);
         }
-        body { background: var(--bg); font-family: 'Nunito', sans-serif; color: var(--ink); }
+        .at-module__body { background: var(--bg); font-family: 'Nunito', sans-serif; color: var(--ink); }
 
         /* ── layout ── */
         .page { min-height: 100vh; padding: 24px 16px 80px; }
@@ -897,7 +898,7 @@ export default function VaniSetu() {
           {/* ══ HERO ══ */}
           <div className="hero">
        
-            <h1 className="hero-title">VaniSetu — <em>वाणी सेतु</em></h1>
+            <h2 className="at-page-title hero-title">VaniSetu — <em>वाणी सेतु</em></h2>
             <p className="hero-sub">
               For deaf &amp; mute parents. Type, upload a document, or upload an audio file to
               extract its words — then convert to a voice your child can hear anytime.

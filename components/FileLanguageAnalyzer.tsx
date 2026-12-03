@@ -643,7 +643,7 @@ const askQuestion = async () => {
 };
 return (
   <div className="container" aria-live="polite">
-    <h1 className="title">Searchable Language OCR</h1>
+    <h2 className="at-page-title title">Searchable Language OCR</h2>
 
     <ModeSelectComponent
       mode={mode}

@@ -341,8 +341,11 @@ export default function CroreExperimentPage() {
   }, [insertState, startTime]);
 
   // ── Auto-scroll logs ───────────────────────────────────────────────────────
+  // Only inside the log box, and only once something was logged: scrolling the
+  // whole page on load hid the page header.
   useEffect(() => {
-    logsEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (logs.length <= 1) return; // just "Ready to start…"
+    logsEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [logs]);
 
   const addLog = useCallback((text: string) => {

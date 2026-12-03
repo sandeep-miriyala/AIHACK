@@ -1018,12 +1018,13 @@ useEffect(() => {
         <Navbar />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap');
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        :root{
+        .at-module__body *,.at-module__body *::before,.at-module__body *::after{box-sizing:border-box;margin:0;padding:0}
+        /* scoped to the tool area (ModuleFrame), so the site theme stays on the menu and header */
+        .at-module__body {
           --orange:#FF6200;--gold:#FFD700;--navy:#002147;--green:#1a7a2e;
           --bg:#FDF8F0;--white:#fff;--gray:#6B7280;
         }
-        body{background:var(--bg);font-family:'Poppins',sans-serif;color:#1a1a1a}
+        .at-module__body {background:var(--bg);font-family:'Poppins',sans-serif;color:#1a1a1a}
         .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 8px 60px;
           background:radial-gradient(ellipse at 10% 0%,rgba(255,98,0,.06) 0%,transparent 50%),
                      radial-gradient(ellipse at 90% 100%,rgba(255,215,0,.08) 0%,transparent 50%),

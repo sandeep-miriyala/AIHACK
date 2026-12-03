@@ -343,9 +343,9 @@ export default function AboutYuktai() {
         {/* ═══════════ HERO ═══════════ */}
         <header className="yk-hero">
           <span className="yk-kicker">Open source · v{VERSION}</span>
-          <h1 className="yk-h1">
+          <h2 className="at-page-title yk-h1">
             <span className="yk-accent">yuktai</span>: accessible, agentic AI that runs in your browser
-          </h1>
+          </h2>
           <p className="yk-lead">
             One free toolkit for Next.js, React and plain HTML: a data grid you can talk to, small agents that test and
             explain a page, WCAG accessibility fixes and 163 icons. No API keys and no yuktai servers.

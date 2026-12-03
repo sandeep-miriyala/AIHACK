@@ -246,9 +246,9 @@ export default function YuktaiFullDocs() {
             <span className="is-bae0104">
               Documentation · v5 Agentic AI
             </span>
-            <h1 className="is-55990e1">
+            <h2 className="at-page-title is-55990e1">
               <code className="is-89f4d16">yuktai</code>: accessible, agentic AI that runs in the browser
-            </h1>
+            </h2>
             <p className="is-41ee27f">
               An open-source React / Next.js toolkit: a data grid you can talk to, browser AI agents,
               WCAG accessibility and page Q&amp;A. Everything on this page is a live demo of the real package.

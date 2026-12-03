@@ -409,7 +409,7 @@ export default function AksharaKosha() {
       <div className="is-c02a8f0">
         <div>
           <p className="is-85b97d3">AKSHARATANTRA · AI</p>
-          <h1 className="is-8cb4cd3">🏦 AksharaKosha</h1>
+          <h2 className="at-page-title is-8cb4cd3">🏦 AksharaKosha</h2>
         </div>
         <div className="is-b131259">
           {/* Bill scanner FAB in header */}

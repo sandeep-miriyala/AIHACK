@@ -414,8 +414,8 @@ export default function SMSParserPage() {
     <>
       <Navbar />
       <style>{`
-        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-        body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#f9fafb; }
+        .at-module__body *, .at-module__body *::before, .at-module__body *::after { box-sizing:border-box; margin:0; padding:0; }
+        .at-module__body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#f9fafb; }
         .parse-btn {
           background:#111827; color:#fff; border:none; border-radius:8px;
           padding:12px 28px; font-size:14px; font-weight:700; cursor:pointer;
@@ -456,9 +456,9 @@ export default function SMSParserPage() {
 
           {/* ── Header ─────────────────────────────── */}
           <header>
-            <h1 className="is-f140c9b">
+            <h2 className="at-page-title is-f140c9b">
               SMS Transaction Parser
-            </h1>
+            </h2>
             <p className="is-ec08bd1">
               Paste any bank SMS — HDFC, SBI, ICICI, Axis, UPI apps and more.
               Instantly categorised. Export to CSV for your records.

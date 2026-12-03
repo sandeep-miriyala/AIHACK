@@ -30,7 +30,7 @@ export default function Upload() {
     <>
       <Navbar />
       <main className="container px-6 md:px-12 lg:px-24 py-12">
-        <h1 className="title mb-8">Document Upload &amp; Analysis</h1>
+        <h2 className="at-page-title title mb-8">Document Upload &amp; Analysis</h2>
   <WorkflowViewer />
         {/* Instructions Section */}
         <section className="instructions mb-8">

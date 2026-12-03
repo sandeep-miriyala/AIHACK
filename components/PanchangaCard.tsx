@@ -656,7 +656,7 @@ export function PanchangaCard({location,lang="te"}:{location?:LocationProp;lang?
         <div className="px-5 pt-5 pb-3 flex items-start justify-between">
           <div>
             <p className="text-amber-200 text-xs font-semibold">🙏 {L.greeting}</p>
-            <h1 className="text-white font-black text-xl mt-0.5">{L.title}</h1>
+            <h2 className="at-page-title text-white font-black text-xl mt-0.5">{L.title}</h2>
             <p className="text-amber-200 text-xs mt-0.5">{samv} {L.samvatsara}</p>
             {location&&<p className="text-amber-300 text-xs mt-1">📍 {location.city||`${location.lat.toFixed(2)}°, ${location.lng.toFixed(2)}°`}</p>}
           </div>

@@ -257,8 +257,9 @@ export default function AksharaDrishtiPage() {
       <main>
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
-          *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-          :root {
+          .at-module__body *, .at-module__body *::before, .at-module__body *::after { box-sizing: border-box; margin: 0; padding: 0; }
+          /* scoped to the tool area (ModuleFrame), so the site theme stays on the menu and header */
+          .at-module__body {
             --bg: #f5f4f0; --surface: #ffffff; --surface2: #f9f8f5;
             --border: #e2e0d8; --border2: #ccc9be;
             --accent: #1a56e8; --accent2: #6d28d9;
@@ -266,7 +267,7 @@ export default function AksharaDrishtiPage() {
             --text: #1a1a1a; --text2: #444340; --muted: #7a7870;
             --radius: 14px; --shadow: 0 4px 24px rgba(0,0,0,0.08);
           }
-          body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; }
+          .at-module__body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; }
           .ad-wrap { min-height:100vh; background:var(--bg); background-image:radial-gradient(ellipse at 10% 0%,rgba(26,86,232,0.05) 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(109,40,217,0.04) 0%,transparent 55%); display:flex; flex-direction:column; align-items:center; padding:48px 16px 100px; }
           .ad-header { text-align:center; max-width:680px; margin-bottom:36px; animation:fadeDown 0.5s ease; }
           @keyframes fadeDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
@@ -347,7 +348,7 @@ export default function AksharaDrishtiPage() {
 
         <div className="ad-wrap">
           <header className="ad-header">
-            <h1 className="ad-title">Akshara<span>Drishti</span></h1>
+            <h2 className="at-page-title ad-title">Akshara<span>Drishti</span></h2>
             <p className="ad-sub">Multi-Language OCR — English + any script, download as image</p>
             <div className="ad-combo">
               Active:&nbsp;<code>{langCombo}</code>&nbsp;·&nbsp;{langLabel}
