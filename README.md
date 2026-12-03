@@ -2,13 +2,37 @@ AksharaTantra
 
 Privacy-First Indic AI Toolkit for Text, Voice, OCR & Digital Preservation
 
-🔗 https://aksharatantra.vercel.app
+🔗 https://aksharatantra.miriyala.in
 
 AksharaTantra is a privacy-focused, browser-based AI platform designed to process, digitize, and create multilingual Indic content. Built as a Progressive Web App (PWA), it runs mostly offline in the browser, ensuring that user data never leaves the device.
 
 The platform combines OCR, handwriting recognition, document analysis, voice generation, multilingual poster creation, and Vedic text digitization into a single integrated toolkit.
 
 Developed under Yuktishaalaa AI Lab by Sandeep Miriyala, AksharaTantra explores how open-source AI, WebAssembly, and modern web technologies can empower Indian languages and digital knowledge preservation.
+
+Built on YuktAI 6
+
+The whole interface uses the YuktAI framework (@yuktishaalaa/yuktai 6.0.4) and nothing else for UI: no Material UI, no Emotion.
+
+- **yuktai UI** (`@yuktishaalaa/yuktai/ui`): buttons, cards, dialogs, selects, text fields and the rest, with the same names and props as before. Tables are plain HTML on yuktai's Box (`src/lib/ui-table.tsx`). Component styles go out with the server HTML (`components/YuktaiStyleRegistry.tsx`).
+- **yuktai icons**: every icon on the site (`src/lib/yuktai-icons.tsx`).
+- **YuktAIWrapper**: accessibility button, page agent, page tools, Vibe Coder, Rust grid engine.
+- **Ask page** (`@yuktishaalaa/ask-page` 1.0.2): "Ask this page" on every page.
+- **yuktai experience**: a short loading screen once per tab, the site language (English + 6 Indian languages) and animations in the 🌐 menu, and scroll reveal on the home page.
+- **Yuktai Grid**: the agentic data grid on the staff directory.
+
+Docs: https://sandeep-miriyala.github.io/yuktai/ · Source: https://github.com/sandeep-miriyala/yuktai
+
+Home page: Chat, Classic and Voice
+
+Pick one in the menu; the choice is kept in this browser (`?style=chat|classic|voice` in the address for a shared link).
+
+- **Chat** (default): one question box, "What do you want to do today?". Answers come only from this site's own pages (`lib/site-content.ts`), found in the browser with ask-page's Rust/WebAssembly search; when nothing matches it says so. Your chats are listed on the side and kept only in this browser.
+- **Voice**: tap the big microphone, ask, and hear the answer. Speech recognition and voices are the browser's own; pick the language you speak in.
+- **Classic**: the original home page.
+- Questions in Indian languages work where the browser can translate on the device (Chrome's Translator API).
+
+Code: `components/home/*`, `lib/home/*`, styles in `Styles/globals.css` ("HOME: CHAT AND VOICE").
 
 Core Modules
 1. Document Upload & Analysis
@@ -17,7 +41,9 @@ Upload and analyze documents directly in the browser.
 
 Features
 
-Supports PDF, DOCX, XLSX, PPTX
+Supports PDF, DOCX and TXT (read in the browser, any size) and PPTX (server, up to 4 MB)
+
+Scanned PDFs are read with OCR on the device (Telugu, Sanskrit, Hindi and more)
 
 OCR-ready document analysis
 
@@ -252,7 +278,7 @@ Project
 Yuktishaalaa AI Lab
 Created by Sandeep Miriyala
 
-🔗 https://aksharatantra.vercel.app
+🔗 https://aksharatantra.miriyala.in
 
 If you want, I can also create:
 
@@ -276,7 +302,7 @@ AksharaTantra is a privacy-first AI toolkit for Indic languages that runs mostly
 It provides tools for OCR, handwriting recognition, document analysis, voice generation, poster creation, and Vedic text digitization.
 
 🌐 Project URL
-https://aksharatantra.vercel.app
+https://aksharatantra.miriyala.in
 
 👨‍💻 Developed by
 Sandeep Miriyala — Yuktishaalaa AI Lab
@@ -598,6 +624,8 @@ Next.js
 
 React
 
+YuktAI 6 (UI components, icons, assistant, Ask page, data grid)
+
 WebAssembly
 
 AI & OCR
@@ -649,7 +677,7 @@ Organization
 Yuktishaalaa AI Lab
 
 Project URL
-https://aksharatantra.vercel.app
+https://aksharatantra.miriyala.in
 
 9. Document RAG API (Vercel)
 
@@ -667,10 +695,10 @@ Endpoints:
   indexing workflow steps.
 - `POST /api/main/rag/search` with `{"doc_id":"...","text":"...","question":"...","top_k":3}`
   returns an extractive answer, source chunks, and search workflow steps.
-- `GET /api/main/health` checks the deployed function.
+- `GET /api/main` lists the endpoints; `GET /api/main/employees/health` checks the staff database.
 
 For local development, install `requirements.txt`, run
-`python -m uvicorn api.main:app --reload --port 8000`, and start the Next.js app.
+`cd api`, then `python -m uvicorn main:app --reload --port 8000`, and start the Next.js app.
 The frontend defaults to that local API in development and `/api/main` in
 production. Set `NEXT_PUBLIC_RAG_API` only when using a separate API host. The
 Vercel function configuration excludes unrelated OCR and session assets to

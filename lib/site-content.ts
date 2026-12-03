@@ -24,24 +24,24 @@ export const SITE = {
     "No sign-up and no API keys; images and text stay on your device.",
   author: {
     name: "Sandeep Miriyala",
-    url: "https://github.com/sandeepmiriyala03",
+    url: "https://github.com/sandeep-miriyala",
     sameAs: [
-      "https://github.com/sandeepmiriyala03",
+      "https://github.com/sandeep-miriyala",
       "https://hub.xerj.org/contributors/sandeepmiriyala03",
     ],
   },
-  sourceCode: "https://github.com/sandeepmiriyala03/aihack",
+  sourceCode: "https://github.com/sandeep-miriyala/AIHACK",
 } as const;
 
 /** Developer resources: listed in llms.txt and the homepage Markdown. */
 export const DEVELOPER_RESOURCES: { title: string; url: string; desc: string }[] = [
-  { title: "YuktAI documentation (YuktaiDocs)", url: "https://yuktaidocs.netlify.app/", desc: "Install and API guide for the yuktai toolkit used by AksharaTantra: accessibility engine, page tools, Yuktai Grid, Rust engines" },
-  { title: "YuktAI on GitHub", url: "https://github.com/sandeepmiriyala03/yuktai", desc: "Source code of the yuktai toolkit (GPL-3.0)" },
+  { title: "YuktAI documentation", url: "https://sandeep-miriyala.github.io/yuktai/", desc: "Docs, guides and live demos for the yuktai toolkit used by AksharaTantra: YuktAI Assistant, accessibility, page tools, Ask page, Yuktai Grid, Rust engines, Python, PHP" },
+  { title: "YuktAI on GitHub", url: "https://github.com/sandeep-miriyala/yuktai", desc: "Source code of the yuktai toolkit (GPL-3.0)" },
   { title: "YuktAI on npm", url: "https://www.npmjs.com/package/@yuktishaalaa/yuktai", desc: "npm install @yuktishaalaa/yuktai, for React, Next.js and plain HTML" },
   { title: "YuktAI for Python (PyPI)", url: "https://pypi.org/project/yuktai/", desc: "pip install yuktai, for Django, Flask and FastAPI" },
   { title: "YuktAI for PHP (Packagist)", url: "https://packagist.org/packages/yuktishaalaa/yuktai", desc: "composer require yuktishaalaa/yuktai, for PHP, Laravel and WordPress" },
-  { title: "YuktAI plain HTML demo", url: "https://sandeepmiriyala03.github.io/yuktai/vanilla/", desc: "Every yuktai feature on a plain HTML page with one script tag" },
-  { title: "AksharaTantra source code", url: "https://github.com/sandeepmiriyala03/aihack", desc: "Next.js source of this site" },
+  { title: "YuktAI on plain HTML", url: "https://sandeep-miriyala.github.io/yuktai/#start", desc: "Add yuktai to any plain HTML page with one script tag" },
+  { title: "AksharaTantra source code", url: "https://github.com/sandeep-miriyala/AIHACK", desc: "Next.js source of this site" },
   { title: "XERJ Corpus Hub: sandeepmiriyala03", url: "https://hub.xerj.org/contributors/sandeepmiriyala03", desc: "Worked references from these projects that AI coding agents can retrieve" },
 ];
 
@@ -76,7 +76,7 @@ export const PAGES: SitePage[] = [
   {
     href: "/about", title: "About Yuktai", group: "Yuktai", listed: true,
     tagline: "What the yuktai toolkit can do",
-    summary: "An overview of yuktai, the open-source toolkit behind this site: an accessibility engine, page tools, in-browser RAG, small AI agents, Yuktai Grid and 163 icons, for Next.js, React and plain HTML.",
+    summary: "An overview of yuktai, the open-source toolkit behind this site: the YuktAI Assistant, an accessibility engine, page tools, in-browser RAG, small AI agents, Yuktai Grid, yuktai UI components, icons and site languages, for Next.js, React and plain HTML.",
   },
   {
     href: "/yuktai", title: "Yuktai live demos", group: "Yuktai", listed: true,

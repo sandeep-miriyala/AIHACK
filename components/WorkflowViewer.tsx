@@ -6,7 +6,7 @@ import {
   DialogContent,
   IconButton,
   Tooltip,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
 import { Close as CloseIcon } from "../src/lib/yuktai-icons";
 import { ZoomIn as ZoomInIcon } from "../src/lib/yuktai-icons";
 import { ZoomOut as ZoomOutIcon } from "../src/lib/yuktai-icons";

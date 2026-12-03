@@ -5,7 +5,7 @@ import {
   Box,
   Chip,
   Stack,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
 import { ArrowDownward as ArrowDownwardIcon } from "../src/lib/yuktai-icons";
 
 const techStack = [

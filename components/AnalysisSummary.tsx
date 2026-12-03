@@ -7,9 +7,10 @@ import { Send as SendIcon } from "../src/lib/yuktai-icons";
 import { Clear as ClearIcon } from "../src/lib/yuktai-icons";
 
 // Use the local Python server in development and the co-deployed Vercel function in production.
+// Both serve the same paths: /api/main/rag/ingest and /api/main/rag/search (api/_rag.py).
 const RAG_API =
   process.env.NEXT_PUBLIC_RAG_API ||
-  (process.env.NODE_ENV === "production" ? "/api/main" : "http://localhost:8000");
+  (process.env.NODE_ENV === "production" ? "/api/main" : "http://localhost:8000/api/main");
 
 interface Analysis {
   chunk_number: number;
@@ -33,10 +34,7 @@ interface Props {
 type RagStatus = "idle" | "indexing" | "ready" | "searching" | "error";
 
 async function postJSON<T>(path: string, body: unknown): Promise<T> {
-  // Local server (http://...) uses normal paths; Vercel's /api/main needs ?route=
-  const url = RAG_API.startsWith("http")
-    ? `${RAG_API}${path}`
-    : `${RAG_API}?route=${encodeURIComponent(path)}`;
+  const url = `${RAG_API}${path}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

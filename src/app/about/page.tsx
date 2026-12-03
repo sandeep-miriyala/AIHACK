@@ -1,7 +1,7 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// /about — About yuktai (v5.3.4)
+// /about — About yuktai (v6.0.4)
 // An open-source toolkit built in free time. Every demo on this page runs the
 // real @yuktishaalaa/yuktai code in your browser: no yuktai server, no API keys.
 // Base styles: Styles/globals.css (section "ABOUT YUKTAI", classes yk-*).
@@ -42,26 +42,27 @@ import {
   iconContrast,
 } from "@yuktishaalaa/yuktai/icons";
 
-const VERSION = "5.3.4";
+const VERSION = "6.0.4";
 const URLS = {
-  github: "https://github.com/sandeepmiriyala03/yuktai",
+  github: "https://github.com/sandeep-miriyala/yuktai",
   npm: "https://www.npmjs.com/package/@yuktishaalaa/yuktai",
-  demo: "https://sandeepmiriyala03.github.io/yuktai/vanilla/",
-  readme: "https://github.com/sandeepmiriyala03/yuktai#readme",
-  icons: "https://github.com/sandeepmiriyala03/yuktai#icons",
-  issues: "https://github.com/sandeepmiriyala03/yuktai/issues",
-  releases: "https://github.com/sandeepmiriyala03/yuktai/releases",
-  security: "https://github.com/sandeepmiriyala03/yuktai/security/policy",
-  guide: "https://github.com/sandeepmiriyala03/yuktai/blob/main/YuktAI_Developer_Guide_v5.3.4.pdf",
-  jsdelivr: "https://cdn.jsdelivr.net/npm/@yuktishaalaa/yuktai@5/vanilla/index.min.js",
-  unpkg: "https://unpkg.com/@yuktishaalaa/yuktai@5/vanilla/index.min.js",
+  demo: "https://sandeep-miriyala.github.io/yuktai/#start",
+  docs: "https://sandeep-miriyala.github.io/yuktai/",
+  readme: "https://github.com/sandeep-miriyala/yuktai#readme",
+  icons: "https://github.com/sandeep-miriyala/yuktai#icons",
+  issues: "https://github.com/sandeep-miriyala/yuktai/issues",
+  releases: "https://github.com/sandeep-miriyala/yuktai/releases",
+  security: "https://github.com/sandeep-miriyala/yuktai/security/policy",
+  guide: "https://github.com/sandeep-miriyala/yuktai/blob/main/YuktAI-Documentation-2026-11-14.pdf",
+  jsdelivr: "https://cdn.jsdelivr.net/npm/@yuktishaalaa/yuktai@6/vanilla/index.min.js",
+  unpkg: "https://unpkg.com/@yuktishaalaa/yuktai@6/vanilla/index.min.js",
   xerjHub: "https://hub.xerj.org",
   xerjProfile: "https://hub.xerj.org/contributors/sandeepmiriyala03",
   xerjBadge: "https://hub.xerj.org/contributors/sandeepmiriyala03/badge.svg",
   // same badge, served by /api/xerj-badge: the site's COEP header blocks images from other origins
   xerjBadgeLocal: "/api/xerj-badge",
   xerjCorpus: "https://hub.xerj.org/corpus/sandeepmiriyala03--yuktai",
-  author: "https://github.com/sandeepmiriyala03",
+  author: "https://github.com/sandeep-miriyala",
 };
 
 // ── Sample data: volunteers of a made-up open-source project ─

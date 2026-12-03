@@ -39,11 +39,27 @@ export async function GET(
       signal: AbortSignal.timeout(20_000),
     });
     const body = await res.text();
+    const isJson = (res.headers.get("Content-Type") ?? "").includes("application/json");
+    if (!isJson) {
+      // Vercel answers crashes and timeouts in plain text; keep the page's error useful
+      console.error(`[employees] ${sub || "list"}: non-JSON ${res.status} from staff API:`, body.slice(0, 200));
+      return NextResponse.json(
+        {
+          error:
+            res.status === 504 || /timeout/i.test(body)
+              ? "The staff API took too long to answer (the database may be waking up). Try again."
+              : `The staff API failed (error ${res.status}). Check its logs on Vercel.`,
+        },
+        { status: res.ok ? 502 : res.status }
+      );
+    }
+    if (!res.ok) console.error(`[employees] ${sub || "list"}: ${res.status}`, body.slice(0, 200));
     return new NextResponse(body, {
       status: res.status,
-      headers: { "Content-Type": res.headers.get("Content-Type") ?? "application/json" },
+      headers: { "Content-Type": "application/json" },
     });
   } catch (error) {
+    console.error(`[employees] ${sub || "list"}: could not reach ${base}`, error);
     const timedOut = error instanceof Error && error.name === "TimeoutError";
     return NextResponse.json(
       { error: timedOut ? "The staff API took too long to answer." : "Could not reach the staff API." },

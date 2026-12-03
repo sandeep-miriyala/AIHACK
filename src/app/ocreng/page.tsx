@@ -18,7 +18,7 @@ import {
   FormControl,
   InputLabel,
   SelectChangeEvent,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
 import JSZip from "jszip";
 import Tesseract from "tesseract.js";
 import PageIntro from "@/components/PageIntro";

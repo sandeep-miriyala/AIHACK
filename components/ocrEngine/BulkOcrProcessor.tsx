@@ -1,7 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Box, Button, Typography, LinearProgress } from "@mui/material";
+import {
+  Box,
+  Button,
+  Typography,
+  LinearProgress,
+} from "@yuktishaalaa/yuktai/ui";
 import { AutoFixHigh as AutoFixHighIcon } from "../../src/lib/yuktai-icons";
 import { ocrRecognizeImage } from "@/components/ocrEngine/ocrWorker";
 

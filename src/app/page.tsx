@@ -5,19 +5,27 @@
 // The menu and the tool cards come from ONE list: navGroups in Navbar.tsx.
 // Add or rename a page there and it shows up here too.
 // All styles live in app/globals.css (section "HOME", classes hm-*).
+// Three styles, picked in the menu (lib/home/mode.ts): Chat (one question box,
+// the default), Voice (ask by speaking) and Classic (this page's hero). The tool
+// sections below are the same in all three, so search engines see them too.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from "react";
 import Link from "next/link";
 import Navbar, { navGroups, type NavItem } from "@/components/Navbar";
 import { homeJsonLd, jsonLdScript } from "@/lib/json-ld";
+import { Reveal } from "@yuktishaalaa/yuktai/experience";
+import { useHomeMode } from "@/lib/home/mode";
+import AskChat from "@/components/home/AskChat";
+import AskVoice from "@/components/home/AskVoice";
 
 import { ArrowRightIcon, ExternalIcon, SpeakerIcon, StopIcon } from "@yuktishaalaa/yuktai/icons";
 
 const YUKTAI = {
-  version: "5.3.4",
-  demo: "https://sandeepmiriyala03.github.io/yuktai/vanilla/",
-  github: "https://github.com/sandeepmiriyala03/yuktai",
+  version: "6.0.4",
+  docs: "https://sandeep-miriyala.github.io/yuktai/",
+  demo: "https://sandeep-miriyala.github.io/yuktai/vanilla/",
+  github: "https://github.com/sandeep-miriyala/yuktai",
   npm: "https://www.npmjs.com/package/@yuktishaalaa/yuktai",
   xerj: "https://hub.xerj.org/contributors/sandeepmiriyala03",
   badge: "/api/xerj-badge", // same-origin copy of the XERJ badge (the site's COEP header blocks other origins)
@@ -30,7 +38,7 @@ type Info = { tagline: string; desc: string; tags: string[]; tone: Tone; badge?:
 
 const INFO: Record<string, Info> = {
   // Yuktai
-  "/staffdirectory": { tagline: "agentic data grid",          desc: "Ask your data in plain English: filters, totals, unusual rows and multi-step tasks, over lakhs of rows.", tags: ["plain English", "voice", "WebMCP"], tone: "green", badge: "v5.3.4" },
+  "/staffdirectory": { tagline: "agentic data grid",          desc: "Ask your data in plain English: filters, totals, unusual rows and multi-step tasks, over lakhs of rows.", tags: ["plain English", "voice", "WebMCP"], tone: "green", badge: "v6" },
   "/yuktai":         { tagline: "open-source toolkit",        desc: "Accessibility fixes, in-browser RAG, small AI agents, the agentic grid and 163 icons, for Next.js, React and plain HTML.", tags: ["0 API keys", "163 icons", "npm"], tone: "green" },
   // Vision AI
   "/aksharadrishti": { tagline: "multilingual image OCR",     desc: "Mix English with any Indic or world script in one scan.",                                               tags: ["34+ languages", "Noto fonts", "PNG"], tone: "indigo" },
@@ -111,6 +119,7 @@ function ToolCard({ item }: { item: NavItem }) {
 // Page
 // ════════════════════════════════════════════════════════════════════════
 export default function HomePage() {
+  const { mode } = useHomeMode();
   return (
     <>
       <title>AksharaTantra · read, digitize and speak Indian languages</title>
@@ -120,7 +129,20 @@ export default function HomePage() {
       <Navbar />
 
       <main className="hm">
-        {/* ═══════════ HERO ═══════════ */}
+        {/* ═══════════ CHAT / VOICE (the menu's Chat | Classic | Voice) ═══════════ */}
+        {mode === "chat" && (
+          <section className="hm-wrap at-ask-wrap" aria-label="Ask AksharaTantra">
+            <AskChat />
+          </section>
+        )}
+        {mode === "voice" && (
+          <section className="hm-wrap at-ask-wrap" aria-label="Ask AksharaTantra by voice">
+            <AskVoice />
+          </section>
+        )}
+
+        {/* ═══════════ HERO (Classic) ═══════════ */}
+        {mode === "classic" && (
         <section className="hm-hero">
           <div className="hm-wrap hm-hero__grid">
             <div>
@@ -157,6 +179,7 @@ export default function HomePage() {
             </figure>
           </div>
         </section>
+        )}
 
         {/* ═══════════ NUMBERS ═══════════ */}
         <ul className="hm-numbers hm-wrap" aria-label="At a glance">
@@ -167,6 +190,7 @@ export default function HomePage() {
         </ul>
 
         {/* ═══════════ YUKTAI GRID ═══════════ */}
+        <Reveal>
         <section className="hm-wrap hm-section" aria-labelledby="grid">
           <p className="hm-label">featured · yuktai v{YUKTAI.version}</p>
           <div className="hm-feature">
@@ -185,6 +209,7 @@ export default function HomePage() {
                 <Link href="/staffdirectory" className="hm-btn hm-btn--ink">Open the demo <ArrowRightIcon size={18} /></Link>
                 <a href={YUKTAI.demo} target="_blank" rel="noreferrer" className="hm-btn hm-btn--line">Plain HTML demo <ExternalIcon size={16} /></a>
                 <Link href="/about" className="hm-btn hm-btn--line">All yuktai features</Link>
+                <a href={YUKTAI.docs} target="_blank" rel="noreferrer" className="hm-btn hm-btn--line">yuktai docs <ExternalIcon size={16} /></a>
               </div>
               <a href={YUKTAI.xerj} target="_blank" rel="noreferrer" className="hm-xerj">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -206,6 +231,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        </Reveal>
 
         {/* ═══════════ ALL TOOLS (same groups as the Navbar) ═══════════ */}
         <section id="tools" className="hm-wrap hm-section" aria-labelledby="all">
@@ -242,6 +268,7 @@ export default function HomePage() {
             <div className="hm-actions hm-actions--center">
               <Link href="/upload" className="hm-btn hm-btn--brand">Start digitizing <ArrowRightIcon size={18} /></Link>
               <a href={YUKTAI.github} target="_blank" rel="noreferrer" className="hm-btn hm-btn--ghost-light">Yuktai on GitHub</a>
+              <a href={YUKTAI.docs} target="_blank" rel="noreferrer" className="hm-btn hm-btn--ghost-light">yuktai docs</a>
               <a href={YUKTAI.demo} target="_blank" rel="noreferrer" className="hm-btn hm-btn--ghost-light">yuktai plain HTML demo</a>
             </div>
           </div>

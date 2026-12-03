@@ -13,7 +13,7 @@ import {
   TextField,
   Typography,
   Chip,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
 
 import { Search as SearchIcon } from "../../lib/yuktai-icons";
 import { Groups as GroupsIcon } from "../../lib/yuktai-icons";

@@ -1,6 +1,9 @@
 "use client";
 
-import { Box, Button } from "@mui/material";
+import {
+  Box,
+  Button,
+} from "@yuktishaalaa/yuktai/ui";
 import { CleaningServices as CleaningServicesIcon } from "../../src/lib/yuktai-icons";
 
 export default function TextCleaner({

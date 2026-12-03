@@ -35,7 +35,7 @@ import {
   ChevronLeftIcon,
 } from "@yuktishaalaa/yuktai";
 
-// ── MUI icons (yuktai has no equivalents yet) ──
+// ── yuktai icons (Material names, see src/lib/yuktai-icons.tsx) ──
 import { PlayArrowRounded as PlayArrowRoundedIcon } from "../../lib/yuktai-icons";
 import { PauseRounded as PauseRoundedIcon } from "../../lib/yuktai-icons";
 import { StopRounded as StopRoundedIcon } from "../../lib/yuktai-icons";
@@ -553,7 +553,7 @@ export default function YuktaiFullDocs() {
         <footer className="is-192f8ac">
           <span className="is-6c32634">Built in public, with help from Claude, GPT and Gemini.</span>
           <div className="is-1b05a81">
-            <a href="https://github.com/sandeepmiriyala03/yuktai" target="_blank" rel="noreferrer"
+            <a href="https://github.com/sandeep-miriyala/yuktai" target="_blank" rel="noreferrer"
               className="is-08dd25e">
               GitHub <ChevronRightIcon size={14} color={G_DARK} />
             </a>

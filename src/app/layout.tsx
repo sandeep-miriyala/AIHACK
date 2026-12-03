@@ -7,10 +7,21 @@ import Footer from "@/components/Footer";
 import NetworkStatusIndicator from "@/components/NetworkStatusIndicator";
 import { GAListenerInner } from "@/components/GAListenerInner";
 import YuktaiClient from "@/components/YuktaiClient";
+import YuktaiStyleRegistry from "@/components/YuktaiStyleRegistry";
+import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@yuktishaalaa/yuktai/head";
+import { YuktaiSplash } from "@yuktishaalaa/yuktai/experience";
 import GoToTopButton from "@/components/GoToTopButton";
 
 const SITE_URL = "https://aksharatantra.miriyala.in";
 const GA_ID = "G-5VRRWW655G";
+
+// Loading screen (yuktai 6): once per tab, short, Skip / Esc / click end it sooner
+const SPLASH_TIPS = [
+  "OCR for 34+ languages, right in your browser.",
+  "Ask the home page in Chat or Voice mode: answers come from this site only.",
+  "Yuktai Grid searches lakhs of rows in Rust, on your device.",
+  "Menus in English, తెలుగు, हिन्दी, தமிழ், ಕನ್ನಡ, മലയാളം and বাংলা.",
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -71,20 +82,34 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* yuktai 6: the visitor's animation choice and the splash state, before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT + SPLASH_SCRIPT }} />
+      </head>
       <body>
+        <YuktaiSplash
+          title="AksharaTantra"
+          minMs={1200}
+          tips={SPLASH_TIPS}
+          // eslint-disable-next-line @next/next/no-img-element
+          logo={<img src="/icon-192.png" alt="" width={96} height={96} />}
+        />
         {/* Keyboard users can jump past the navbar */}
         <a href="#main-content" className="skipLink">
           Skip to main content
         </a>
 
-        <YuktaiClient>
-          <div id="main-content" tabIndex={-1}>
-            {children}
-          </div>
-          <NetworkStatusIndicator />
-          <Footer />
-          <GoToTopButton />
-        </YuktaiClient>
+        {/* yuktai UI component styles go out with the server HTML */}
+        <YuktaiStyleRegistry>
+          <YuktaiClient>
+            <div id="main-content" tabIndex={-1}>
+              {children}
+            </div>
+            <NetworkStatusIndicator />
+            <Footer />
+            <GoToTopButton />
+          </YuktaiClient>
+        </YuktaiStyleRegistry>
 
         <GoogleAnalytics gaId={GA_ID} />
         <Suspense fallback={null}>

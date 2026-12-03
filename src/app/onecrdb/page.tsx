@@ -24,12 +24,6 @@ import {
   Snackbar,
   Alert,
   Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
   TextField,
   Tooltip,
   Typography,
@@ -37,7 +31,8 @@ import {
   useTheme,
   Fade,
   Collapse,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@/src/lib/ui-table";
 
 import { Add as AddIcon, Cancel as CancelIcon, CheckCircle as CheckCircleIcon, Edit as EditIcon, KeyboardArrowDown, KeyboardArrowUp, NavigateBefore, NavigateNext, PlayArrow as PlayArrowIcon, Refresh as RefreshIcon, Search as SearchIcon, Tune as TuneIcon } from "../../lib/yuktai-icons";
 import { Delete as DeleteIcon, Storage as StorageIcon } from "../../lib/yuktai-icons";

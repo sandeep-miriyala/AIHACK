@@ -71,7 +71,10 @@ def get_pool() -> ConnectionPool:
             url,
             min_size=0,
             max_size=int(os.getenv("DB_POOL_SIZE", "5")),
-            kwargs={"row_factory": dict_row, "autocommit": True},
+            # Answer within Vercel's 10 s limit (vercel.json), so the page gets a
+            # JSON error instead of a plain-text timeout. Neon wakes in 1–3 s.
+            kwargs={"row_factory": dict_row, "autocommit": True, "connect_timeout": 5},
+            timeout=7,
             open=True,
         )
     return _pool

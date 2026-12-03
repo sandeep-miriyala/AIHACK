@@ -61,7 +61,7 @@ export default function FileUpload({
         onClick={onUpload}
         disabled={loading || !file}
       >
-        {loading ? "Uploading..." : "Upload"}
+        {loading ? "Reading…" : "Analyse"}
       </button>
     </div>
   );

@@ -12,6 +12,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 import { CloseIcon } from "@yuktishaalaa/yuktai";
+import { GlobeIcon } from "@yuktishaalaa/yuktai/icons";
+import { YuktaiPreferences, useUiText } from "@yuktishaalaa/yuktai/experience";
+import ModeToggle from "@/components/home/ModeToggle";
+import { GROUP_KEY, SITE_TEXT } from "@/lib/home/uiText";
 
 // Yuktai
 import { HubRounded as HubRoundedIcon } from "../src/lib/yuktai-icons";
@@ -161,6 +165,9 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
   const [scrolled, setScrolled] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  // yuktai 6: menu words in the visitor's language (English + 6 Indian languages)
+  const { t, lang } = useUiText(SITE_TEXT);
+  const groupName = (g: string) => (GROUP_KEY[g] ? t(GROUP_KEY[g]) : g);
 
   useEffect(() => {
     setMounted(true);
@@ -216,7 +223,7 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
                     aria-expanded={open}
                     aria-haspopup="menu"
                   >
-                    {group.group}
+                    <span lang={lang}>{groupName(group.group)}</span>
                     <KeyboardArrowDownRoundedIcon className="at-menu__caret" />
                   </button>
                   <div className={`at-dd${open ? " is-open" : ""}`} role="menu">
@@ -237,6 +244,12 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
               );
             })}
           </div>
+
+          {/* Home page style and the site language / animations (yuktai 6) */}
+          <div className="at-nav__tools">
+            <ModeToggle />
+            <YuktaiPreferences icon={<GlobeIcon size={18} aria-hidden="true" />} text={SITE_TEXT} />
+          </div>
         </nav>
       )}
 
@@ -248,6 +261,10 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
               <MenuRoundedIcon />
             </button>
             <Link href="/" className="at-mbar__brand"><Brand name={brand} /></Link>
+            <div className="at-mbar__tools">
+              <ModeToggle compact />
+              <YuktaiPreferences icon={<GlobeIcon size={18} aria-hidden="true" />} text={SITE_TEXT} />
+            </div>
           </div>
 
           {drawerOpen && <div className="at-overlay" onClick={() => setDrawerOpen(false)} aria-hidden="true" />}
@@ -263,7 +280,7 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
             <div className="at-drawer__body">
               {navGroups.map((g) => (
                 <div key={g.group} className="at-drawer__group">
-                  <div className="at-drawer__label">{g.group}</div>
+                  <div className="at-drawer__label" lang={lang}>{groupName(g.group)}</div>
                   {g.items.map((i) => (
                     <Link
                       key={i.href}

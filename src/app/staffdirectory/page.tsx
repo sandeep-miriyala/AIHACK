@@ -3,7 +3,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Yuktai Grid Demo — server mode (1,000,000 employees in Neon)
 //
-// The browser only ever holds one page of rows. yuktai's parser (5.3.11) turns
+// The browser only ever holds one page of rows. yuktai's parser (6.0.4) turns
 // a question into filters / sort / limit in the browser, and the API
 // (/api/employees → FastAPI main.py → Neon) runs it against every row.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -27,7 +27,7 @@ import {
   MenuItem,
   Select,
   IconButton,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
 import Navbar from "@/components/Navbar";
 
 import {
@@ -86,7 +86,7 @@ const ENGINE_KEY = "yuktai-grid-engine";
 type Engine = "rust" | "ts";
 const G = "#047857"; // 5.5:1 with white text (WCAG AA)
 const BORDER    = "#e2e8f0";
-const YUKTAI_VERSION = "5.3.11";
+const YUKTAI_VERSION = "6.0.4";
 const PAGE_SIZES = [10, 20, 50, 100];
 
 // ─────────────────────────────────────────────────────────────

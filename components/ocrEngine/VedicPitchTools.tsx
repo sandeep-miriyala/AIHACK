@@ -1,6 +1,10 @@
 "use client";
 
-import { Box, Button, Tooltip } from "@mui/material";
+import {
+  Box,
+  Button,
+  Tooltip,
+} from "@yuktishaalaa/yuktai/ui";
 import { ArrowUpward as ArrowUpwardIcon } from "../../src/lib/yuktai-icons";
 import { ArrowDownward as ArrowDownwardIcon } from "../../src/lib/yuktai-icons";
 import { DragHandle as DragHandleIcon } from "../../src/lib/yuktai-icons";

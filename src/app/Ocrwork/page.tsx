@@ -19,7 +19,7 @@ import {
   Select,
   MenuItem,
   TextField,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
 
 const ALL_LANGS = [
   { value: "ara", label: "Arabic" },

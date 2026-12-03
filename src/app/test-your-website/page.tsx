@@ -20,14 +20,10 @@ import {
   Link,
   Paper,
   Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
   TextField,
   Typography,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
+import { Table, TableBody, TableCell, TableHead, TableRow } from "@/src/lib/ui-table";
 import {
   AREAS,
   METRICS,

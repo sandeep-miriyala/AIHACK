@@ -75,7 +75,7 @@ Page URL after deploy: `https://aksharatantra.miriyala.in/test-your-website`
 | --- | --- |
 | 59-case catalog, parsers, pass/fail rules, scores (`lib/siteTest.ts`) | 113 unit tests pass, with sample agent-browser output for a healthy site, a broken site and a site that did not open |
 | URL safety (`lib/urlSafety.ts`) | Unit tested: private IPs, metadata IP, localhost, other schemes, DNS pointing to private IPs. The tests found and fixed one bug (`ftp://` was being wrapped as https) |
-| Route and page | Type-checked in strict mode against stand-in types for Next.js, MUI and the sandbox package. **Not run** against a live sandbox or in a browser |
+| Route and page | Type-checked in strict mode against stand-in types for Next.js, yuktai UI and the sandbox package. **Not run** against a live sandbox or in a browser |
 | Real agent-browser JSON shapes | **Not confirmed.** The sample output was modelled on the README and on outputs from your own runs |
 
 **First real run:** open "Every command that ran" at the bottom of the report. Each ✗ there

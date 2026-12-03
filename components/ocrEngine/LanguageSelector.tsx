@@ -8,7 +8,7 @@ import {
   MenuItem,
   Box,
   SelectChangeEvent,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
 import { Language as LanguageIcon } from "../../src/lib/yuktai-icons";
 
 /* ---------- Supported OCR Languages ---------- */

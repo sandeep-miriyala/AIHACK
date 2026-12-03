@@ -13,7 +13,7 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-} from "@mui/material";
+} from "@yuktishaalaa/yuktai/ui";
 
 interface ShareSectionProps {
   selectedLanguage?: {
