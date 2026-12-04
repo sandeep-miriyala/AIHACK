@@ -3,11 +3,13 @@ export const dynamic = 'force-dynamic';
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import Navbar from "@/components/Navbar";
+import GoToTopButton from "@/components/GoToTopButton";
 
 import BulkOcrProcessor from "@/components/ocrEngine/BulkOcrProcessor";
 import TextCleaner from "@/components/ocrEngine/TextCleaner";
 import VedicPitchTools from "@/components/ocrEngine/VedicPitchTools";
 import { exportJson } from "@/components/bookEngine/JsonExporter";
+import { isPdf, pdfToImages, printPdf } from "@/components/ocrEngine/pdfTools";
 
 import {
   Box,
@@ -76,16 +78,39 @@ export default function OcrWorkPage() {
   const [ocrRunning, setOcrRunning] = useState(false);
   const [filesTouched, setFilesTouched] = useState(false);
 
+  /* ---------------- PDF → PAGE IMAGES ---------------- */
+  const [preparing, setPreparing] = useState(false);
+  /** Images stay as they are; each PDF becomes one image per page (in the browser). */
+  const prepareFiles = async (picked: File[]): Promise<File[]> => {
+    const out: File[] = [];
+    for (const f of picked) {
+      if (isPdf(f)) {
+        setPreparing(true);
+        try {
+          const imgs = await pdfToImages(f, (done, total) => setStatus(`Reading PDF "${f.name}": page ${done} / ${total}`));
+          out.push(...imgs);
+        } catch {
+          setStatus(`Could not open "${f.name}". Is it password-protected?`);
+        } finally {
+          setPreparing(false);
+        }
+      } else if (f.type.startsWith("image/")) out.push(f);
+    }
+    return out;
+  };
+
   /* ---------------- FILE SELECT ---------------- */
-  const handleFilesSelected = (ev: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFilesSelected = async (ev: React.ChangeEvent<HTMLInputElement>) => {
     if (!ev.target.files) return;
-    const arr = Array.from(ev.target.files);
+    const picked = Array.from(ev.target.files);
+    ev.target.value = ""; // allow choosing the same PDF again
+    resetOcrState();
+    const arr = await prepareFiles(picked);
+    if (!arr.length) return;
 
     setFiles(arr);
     setFilesTouched(true);
-    setStatus(`${arr.length} file(s) selected`);
-
-    resetOcrState();
+    setStatus(`${arr.length} page(s) ready`);
   };
 
   const resetOcrState = () => {
@@ -97,18 +122,17 @@ export default function OcrWorkPage() {
   };
 
   /* ---------------- DRAG DROP ---------------- */
-  const handleDrop = useCallback((ev: React.DragEvent) => {
+  const handleDrop = useCallback(async (ev: React.DragEvent) => {
     ev.preventDefault();
-    const dropped = Array.from(ev.dataTransfer.files).filter((f) =>
-      f.type.startsWith("image/")
-    );
+    const picked = Array.from(ev.dataTransfer.files);
+    resetOcrState();
+    const dropped = await prepareFiles(picked);
     if (!dropped.length) return;
 
     setFiles((prev) => [...prev, ...dropped]);
     setFilesTouched(true);
-    setStatus(`${dropped.length} image(s) added`);
-
-    resetOcrState();
+    setStatus(`${dropped.length} page(s) added`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleDragOver = (ev: React.DragEvent) => {
@@ -118,7 +142,7 @@ export default function OcrWorkPage() {
 
   /* ---------------- AUTO START OCR AFTER 10 SEC ---------------- */
   useEffect(() => {
-    if (!files.length || !language || ocrRunning || ocrDone) return;
+    if (!files.length || !language || ocrRunning || ocrDone || preparing) return;
 
     const timer = setTimeout(() => {
       setOcrRunning(true);
@@ -169,6 +193,16 @@ export default function OcrWorkPage() {
   };
 
   /* ---------------- EXPORT ---------------- */
+  const handleDownloadPdf = async () => {
+    setStatus('Opening print… choose "Save as PDF" as the printer');
+    try {
+      await printPdf(bookTitle, pages);
+      setStatus("PDF ready (saved from the print dialog)");
+    } catch {
+      setStatus("PDF export failed");
+    }
+  };
+
   const handleDownloadJson = () => {
     exportJson(
       { bookTitle, language, pages, createdAt: new Date().toISOString() },
@@ -241,23 +275,24 @@ export default function OcrWorkPage() {
             <Typography fontWeight="bold">✨ Key Features</Typography>
             <Typography color="gray">✔️ 100% in-browser OCR — nothing uploaded to any server</Typography>
             <Typography color="gray">✔️ Supports 32+ Indian & global languages</Typography>
-            <Typography color="gray">✔️ Bulk OCR for multiple scanned pages</Typography>
+            <Typography color="gray">✔️ Bulk OCR for multiple scanned pages (images or a whole PDF)</Typography>
+            <Typography color="gray">✔️ Export as PDF, HTML, EPUB, or JSON</Typography>
             <Typography color="gray">✔️ After uploading images, OCR auto-starts in 30 seconds (no manual click needed)</Typography>
 
             <Typography color="gray">✔️ Smart cleanup: spacing, noise removal & Unicode fixing</Typography>
             <Typography color="gray">✔️ Built-in editor to refine, correct and reorder pages</Typography>
             <Typography color="gray">✔️ Vedic High 🔼 & Low 🔽 pitch marks for Sanskrit/Telugu</Typography>
-            <Typography color="gray">✔️ Export as HTML, EPUB, or JSON</Typography>
+            <Typography color="gray">✔️ PDF in, PDF out: give a scanned PDF, get back a typed (searchable) PDF</Typography>
           </Box>
 
           <Box mt={2} className="is-d5266e9">
             <Typography fontWeight="bold">🪄 How to Use</Typography>
             <Typography color="gray">➤ Select the OCR language</Typography>
-            <Typography color="gray">➤ Upload scanned images (drag & drop supported)</Typography>
+            <Typography color="gray">➤ Upload scanned images or a PDF (drag & drop supported)</Typography>
             <Typography color="gray">➤ Click “Start OCR” to extract text</Typography>
             <Typography color="gray">➤ Edit, clean and refine the extracted text</Typography>
             <Typography color="gray">➤ (Optional) Apply High/Low Vedic pitch marks</Typography>
-            <Typography color="gray">➤ Export your output as HTML, EPUB or JSON</Typography>
+            <Typography color="gray">➤ Download PDF (print dialog → "Save as PDF"), or export HTML, EPUB, JSON</Typography>
           </Box>
         </Card>
 
@@ -313,13 +348,13 @@ export default function OcrWorkPage() {
 
             {/* UPLOAD */}
             <div className="is-5df0a2c">
-              <Typography fontWeight="bold">Upload Images</Typography>
+              <Typography fontWeight="bold">Upload Images or PDF</Typography>
 
               <input
                 ref={fileInputRef}
                 type="file"
                 multiple
-                accept="image/*"
+                accept="image/*,application/pdf,.pdf"
                 className="is-224b51a"
                 onChange={handleFilesSelected}
               />
@@ -328,23 +363,28 @@ export default function OcrWorkPage() {
                 sx={{
                   mt: 1,
                   p: 2,
-                  border: "2px dashed var(--c-border-bdbdbd)",
+                  border: "2px dashed #bdbdbd",
                   borderRadius: 2,
                   textAlign: "center",
-                  background: "var(--c-bg-fafafa)",
+                  background: "#fafafa",
                   cursor: "pointer",
-                  "&:hover": { borderColor: "var(--c-border-1976d2)", background: "var(--c-bg-f0f7ff)" },
+                  "&:hover": { borderColor: "#1976d2", background: "#f0f7ff" },
                 }}
                 onClick={() => fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={handleDragOver}
               >
-                <Typography fontWeight="bold">📂 Click to Select Images</Typography>
+                <Typography fontWeight="bold">📂 Click to Select Images or PDF</Typography>
                 <Typography color="gray">or drag & drop here</Typography>
 
-                {files.length > 0 && (
+                {preparing && (
+                  <Typography mt={1} color="primary">
+                    Reading PDF pages… {status}
+                  </Typography>
+                )}
+                {!preparing && files.length > 0 && (
                   <Typography mt={1} color="green">
-                    {files.length} image(s) selected
+                    {files.length} page(s) selected
                   </Typography>
                 )}
               </Box>
@@ -381,7 +421,7 @@ export default function OcrWorkPage() {
                   variant="contained"
                   color="secondary"
                   fullWidth
-                  disabled={!files.length || !language || ocrRunning || !filesTouched}
+                  disabled={!files.length || !language || ocrRunning || !filesTouched || preparing}
                   onClick={() => {
                     setOcrRunning(true);
                     setStatus("Starting OCR...");
@@ -524,6 +564,9 @@ export default function OcrWorkPage() {
                   Export Options
                 </Typography>
                 <Box display="flex" gap={2} flexWrap="wrap">
+                  <Button variant="contained" color="success" onClick={handleDownloadPdf}>
+                    Download PDF
+                  </Button>
                   <Button variant="contained" onClick={handleDownloadHtml}>
                     Export HTML
                   </Button>
@@ -552,6 +595,7 @@ export default function OcrWorkPage() {
         </Typography>
       </Box>
 
+      <GoToTopButton />
     </>
   );
 }

@@ -15,24 +15,12 @@ import { CloseIcon } from "@yuktishaalaa/yuktai";
 import { GlobeIcon } from "@yuktishaalaa/yuktai/icons";
 import { YuktaiPreferences, useUiText } from "@yuktishaalaa/yuktai/experience";
 import ModeToggle from "@/components/home/ModeToggle";
-import ThemeToggle from "@/components/ThemeToggle";
 import { GROUP_KEY, SITE_TEXT } from "@/lib/home/uiText";
-import { GUIDES } from "@/src/yuktai-docs/data/site";
-import { GuideIcon } from "@/src/yuktai-docs/components/ui/Icon";
-import { CodeRounded as CodeRoundedIcon } from "../src/lib/yuktai-icons";
-import { ListAltRounded as ListAltRoundedIcon } from "../src/lib/yuktai-icons";
-import { BugReport as BugReportIcon } from "../src/lib/yuktai-icons";
-import { AdminPanelSettings as AdminPanelSettingsIcon } from "../src/lib/yuktai-icons";
-import { GridViewRounded as GridViewRoundedIcon } from "../src/lib/yuktai-icons";
-import { BoltRounded as BoltRoundedIcon } from "../src/lib/yuktai-icons";
-import { StorageRounded as StorageRoundedIcon } from "../src/lib/yuktai-icons";
-import { Tune as TuneIcon } from "../src/lib/yuktai-icons";
-import { Groups as GroupsIcon } from "../src/lib/yuktai-icons";
 
 // Yuktai
 import { HubRounded as HubRoundedIcon } from "../src/lib/yuktai-icons";
 import { InfoRounded as InfoRoundedIcon } from "../src/lib/yuktai-icons";
-// Vision AI
+// OCR
 import { ImageSearchRounded as ImageSearchRoundedIcon } from "../src/lib/yuktai-icons";
 import { DocumentScannerRounded as DocumentScannerRoundedIcon } from "../src/lib/yuktai-icons";
 import { DrawRounded as DrawRoundedIcon } from "../src/lib/yuktai-icons";
@@ -54,19 +42,11 @@ import { KeyboardArrowDownRounded as KeyboardArrowDownRoundedIcon } from "../src
 import { InstallMobileRounded as InstallMobileRoundedIcon } from "../src/lib/yuktai-icons";
 import { IosShareRounded as IosShareRoundedIcon } from "../src/lib/yuktai-icons";
 import { FactCheckRounded as FactCheckRoundedIcon } from "../src/lib/yuktai-icons";
-// ── Menu: four AI-first groups. The logo links to Home. ──
-// Grouped by what the AI does: Yuktai (agents), Vision AI (reads images),
+// ── Menu: AI-first groups. The logo links to Home. ──
+// Grouped by what the AI does: Yuktai (agents), OCR (every way to read text from images, PDFs, handwriting),
 // Language AI (speaks and understands Indic text), Create (makes things).
 export type NavItem  = { href: string; label: string; icon: React.ElementType };
 export type NavGroup = { group: string; items: NavItem[] };
-
-// A YuktAI guide's icon, in the same shape as the other menu icons
-function guideIcon(name: (typeof GUIDES)[number]["icon"]) {
-  function Icon({ className }: { className?: string }) {
-    return <span className={className} aria-hidden="true"><GuideIcon name={name} size={20} /></span>;
-  }
-  return Icon;
-}
 
 export const navGroups: NavGroup[] = [
   {
@@ -74,7 +54,6 @@ export const navGroups: NavGroup[] = [
     items: [
       { href: "/staffdirectory", label: "Agentic Grid",  icon: HubRoundedIcon },
       { href: "/about",         label: "About Yuktai",  icon: InfoRoundedIcon },
-      { href: "/yuktai",        label: "YuktAI Guides", icon: MenuBookRoundedIcon },
     ],
   },
   {
@@ -84,20 +63,22 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
-    group: "Vision AI",
+    // Every OCR tool in ONE menu — pick the option that fits what you have
+    group: "OCR",
     items: [
-      { href: "/aksharadrishti", label: "Multilingual OCR",   icon: ImageSearchRoundedIcon },
-      { href: "/OCR",            label: "Text Reader",        icon: DocumentScannerRoundedIcon },
-      { href: "/ocreng",         label: "Handwriting Reader", icon: DrawRoundedIcon },
-      { href: "/upload",         label: "Book Digitizer",     icon: UploadFileRoundedIcon },
+      { href: "/Ocrwork",        label: "PDF to PDF (RajaTantra)", icon: DocumentScannerRoundedIcon },
+      { href: "/OCR",            label: "Text Reader",             icon: ImageSearchRoundedIcon },
+      { href: "/aksharadrishti", label: "Multilingual OCR",        icon: TranslateRoundedIcon },
+      { href: "/ocreng",         label: "Handwriting Reader",      icon: DrawRoundedIcon },
+      { href: "/Sanskrit",       label: "Sanskrit Reader",         icon: MenuBookRoundedIcon },
+      { href: "/vedha",          label: "Vedic Digitizer",         icon: AutoStoriesRoundedIcon },
+      { href: "/upload",         label: "Book Digitizer",          icon: UploadFileRoundedIcon },
     ],
   },
   {
     group: "Language AI",
     items: [
       { href: "/voice",    label: "Text to Speech",   icon: RecordVoiceOverRoundedIcon },
-      { href: "/Sanskrit", label: "Sanskrit Reader",  icon: MenuBookRoundedIcon },
-      { href: "/vedha",    label: "Vedic Digitizer",  icon: AutoStoriesRoundedIcon },
       { href: "/kosha",    label: "Kosha Dictionary", icon: TranslateRoundedIcon },
     ],
   },
@@ -110,29 +91,6 @@ export const navGroups: NavGroup[] = [
       { href: "/calendarpage", label: "Panchanga Calendar", icon: CalendarMonthRoundedIcon },
       { href: "/Media",        label: "Photo Gallery", icon: CollectionsRoundedIcon },
     ],
-  },
-  {
-    group: "More",
-    items: [
-      { href: "/rupantarcode", label: "RupantarCode",     icon: CodeRoundedIcon },
-      { href: "/smsparser",    label: "SMS Parser",       icon: ListAltRoundedIcon },
-      { href: "/codeagent",    label: ".NET Code Review", icon: BugReportIcon },
-      { href: "/kyc",          label: "AksharaKYC",       icon: AdminPanelSettingsIcon },
-      { href: "/onecrdb",      label: "OCR Database",     icon: StorageRoundedIcon },
-      { href: "/Ocrwork",      label: "OCR Workbench",    icon: TuneIcon },
-      { href: "/user",         label: "User Directory",   icon: GroupsIcon },
-      { href: "/chess",        label: "Chess",            icon: GridViewRoundedIcon },
-      { href: "/ipl",          label: "IPL Cricket",      icon: BoltRoundedIcon },
-    ],
-  },
-  {
-    // Every YuktAI guide (src/app/yuktai/(guides)/*), from the same list as the guides menu
-    group: "Guides",
-    items: GUIDES.map((g) => ({
-      href: g.href.replace(/\/$/, ""),
-      label: g.title.replace(/\s*\((?:new|new in [\d.]+)\)\s*$/i, ""),
-      icon: guideIcon(g.icon),
-    })),
   },
 ];
 
@@ -215,8 +173,7 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
 
   useEffect(() => {
     setMounted(true);
-    // 7 menu groups need about 1200px; below that the drawer (☰) holds them all
-    const onResize = () => setIsMobile(window.innerWidth < 1200);
+    const onResize = () => setIsMobile(window.innerWidth < 1024);
     const onScroll = () => setScrolled(window.scrollY > 10);
     const onClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenGroup(null);
@@ -271,7 +228,7 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
                     <span lang={lang}>{groupName(group.group)}</span>
                     <KeyboardArrowDownRoundedIcon className="at-menu__caret" />
                   </button>
-                  <div className={`at-dd${open ? " is-open" : ""}${group.items.length > 8 ? " is-wide" : ""}`} role="menu">
+                  <div className={`at-dd${open ? " is-open" : ""}`} role="menu">
                     {group.items.map((item) => (
                       <Link
                         key={item.href}
@@ -294,7 +251,6 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
           <div className="at-nav__tools">
             <ModeToggle />
             <YuktaiPreferences icon={<GlobeIcon size={18} aria-hidden="true" />} text={SITE_TEXT} />
-            <ThemeToggle />
           </div>
         </nav>
       )}
@@ -309,7 +265,7 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
             <Link href="/" className="at-mbar__brand"><Brand name={brand} /></Link>
             <div className="at-mbar__tools">
               <ModeToggle compact />
-              <ThemeToggle />
+              <YuktaiPreferences icon={<GlobeIcon size={18} aria-hidden="true" />} text={SITE_TEXT} />
             </div>
           </div>
 
@@ -318,8 +274,6 @@ export default function Navbar({ brand = "AksharaTantra" }: { brand?: string }) 
           <div className={`at-drawer${drawerOpen ? " is-open" : ""}`} aria-hidden={!drawerOpen}>
             <div className="at-drawer__head">
               <span className="at-drawer__title">Navigation</span>
-              {/* site language and animations (yuktai 6): in the drawer on phones, where the bar is short */}
-              <YuktaiPreferences icon={<GlobeIcon size={18} aria-hidden="true" />} text={SITE_TEXT} />
               <button type="button" className="at-drawer__close" onClick={() => setDrawerOpen(false)} aria-label="Close menu">
                 <CloseIcon size={22} />
               </button>

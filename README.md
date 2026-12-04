@@ -103,9 +103,10 @@ Grayscale normalization
 
 Image resizing for better recognition
 
-4. RajaTantra OCR Engine
+4. RajaTantra OCR Engine (PDF to PDF)
 
 A powerful multi-language OCR engine designed for large scanned collections.
+Give a scanned PDF (or page photos), correct the text, and download a typed PDF. Menu: OCR → PDF to PDF (RajaTantra).
 
 Capabilities
 
