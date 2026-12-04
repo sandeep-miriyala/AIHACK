@@ -35,8 +35,42 @@ import {
   toMarkdown,
   type FullReport,
   type Rating,
+  type AreaKey,
   type Status,
 } from "@/lib/siteTest";
+import { AREA_ABOUT, AREA_PRIORITY, FIX } from "@/lib/siteTestFixes";
+
+/** Last score per site, kept only in this browser (nothing is sent anywhere). */
+const LAST_KEY = "at-site-test-last";
+type LastRun = { score: number; testedAt: string };
+function readLast(host: string): LastRun | null {
+  try {
+    const all = JSON.parse(localStorage.getItem(LAST_KEY) || "{}") as Record<string, LastRun>;
+    return all[host] ?? null;
+  } catch {
+    return null;
+  }
+}
+function saveLast(host: string, run: LastRun) {
+  try {
+    const all = JSON.parse(localStorage.getItem(LAST_KEY) || "{}") as Record<string, LastRun>;
+    all[host] = run;
+    localStorage.setItem(LAST_KEY, JSON.stringify(all));
+  } catch {
+    /* private mode: skip */
+  }
+}
+
+/** Report jump links (ids match the Section ids below) */
+const JUMPS = [
+  { id: "sum", label: "Summary" },
+  { id: "fixfirst", label: "Fix these first" },
+  { id: "areas", label: "Areas" },
+  { id: "shots", label: "Screenshots" },
+  { id: "tests", label: "All tests" },
+  { id: "speed", label: "Speed" },
+  { id: "a11y", label: "Accessibility" },
+];
 
 // YuktAI Grid: search, sort and mobile cards for the result tables
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -106,7 +140,7 @@ function ScoreCard({ label, score, sub, big = false }: { label: string; score: n
 function Section({ title, id, children }: { title: string; id: string; children: React.ReactNode }) {
   return (
     <Box component="section" aria-labelledby={id} sx={{ mt: 5 }}>
-      <Typography id={id} variant="h5" component="h2" fontWeight={800} gutterBottom>
+      <Typography id={id} variant="h5" component="h2" fontWeight={800} gutterBottom sx={{ scrollMarginTop: "96px" }}>
         {title}
       </Typography>
       {children}
@@ -169,6 +203,8 @@ export default function TestYourWebsitePage() {
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<FullReport | null>(null);
   const [filter, setFilter] = useState<Status | "all">("all");
+  const [prev, setPrev] = useState<LastRun | null>(null);
+  const [copied, setCopied] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const reportRef = useRef<HTMLDivElement | null>(null);
 
@@ -201,7 +237,17 @@ export default function TestYourWebsitePage() {
       });
       const data = await res.json().catch(() => ({ error: "The server sent an unexpected answer." }));
       if (!res.ok) throw new Error(data.error ?? "The test failed.");
-      setReport(data as FullReport);
+      const rep = data as FullReport;
+      // "last time vs now": read the old score first, then remember this one (this browser only)
+      let h = "site";
+      try {
+        h = new URL(rep.finalUrl).hostname;
+      } catch {
+        /* keep "site" */
+      }
+      setPrev(readLast(h));
+      saveLast(h, { score: rep.score, testedAt: rep.testedAt });
+      setReport(rep);
     } catch (err) {
       if ((err as Error).name !== "AbortError") setError((err as Error).message);
     } finally {
@@ -241,6 +287,30 @@ export default function TestYourWebsitePage() {
       .map((v, i) => ({ key: `${v.mode}-${v.id}-${i}`, impact: v.impact, id: v.id, help: v.help, count: v.count, mode: v.mode, where: v.targets.join("  ·  "), helpUrl: v.helpUrl }));
   }, [report]);
 
+  /** Fails first, then warnings; broken pages before nice-to-haves. Runner-safety (SF) is not about your site. */
+  const fixFirst = useMemo(() => {
+    if (!report) return [];
+    const rank = (r: { status: Status; area: AreaKey }) => (r.status === "fail" ? 0 : 1) * 100 + AREA_PRIORITY.indexOf(r.area);
+    return report.results.filter((r) => (r.status === "fail" || r.status === "warn") && r.area !== "SF").sort((a, b) => rank(a) - rank(b));
+  }, [report]);
+
+  const copySummary = async () => {
+    if (!report) return;
+    const lines = [
+      `Website test: ${report.finalUrl}`,
+      `Score ${report.score}/100 · ${report.counts.pass} pass · ${report.counts.warn} warn · ${report.counts.fail} fail`,
+      ...report.areas.map((a) => `- ${a.label}: ${a.score}`),
+      ...(fixFirst.length ? ["Fix first:", ...fixFirst.slice(0, 5).map((r) => `- ${r.id} ${r.title}: ${FIX[r.id] ?? r.detail}`)] : []),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      /* clipboard blocked: nothing to do */
+    }
+  };
+
   const fixLinks = useMemo(() => [...new Map(issues.filter((v) => v.helpUrl).map((v) => [v.id, v])).values()], [issues]);
 
   return (
@@ -248,15 +318,7 @@ export default function TestYourWebsitePage() {
     {/* Site navbar: once, at the top of the page */}
     <Navbar />
     <Box component="main" sx={{ px: { xs: 2, sm: 4 }, py: { xs: 3, sm: 5 }, maxWidth: 1100, mx: "auto" }}>
-      {/* HEADER */}
-      <Typography variant="h3" component="h2" className="at-page-title" fontWeight={800}>
-        Test your website
-      </Typography>
-      <Typography color="text.secondary" sx={{ mt: 1, mb: 3, fontSize: "1.05rem" }}>
-        {TEST_CASES.length} automatic checks: loading, stability, accessibility, AI-agent readiness, speed, visuals,
-        safe interaction checks, privacy and runner safety. Powered by agent-browser from Vercel Labs. Nothing is saved.
-      </Typography>
-
+      {/* Title, intro and "How to use" come from the page frame above (ModuleFrame) */}
       {/* FORM */}
       <Paper component="form" onSubmit={runTest} variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3 }} className="no-print">
         <Stack spacing={2}>
@@ -272,8 +334,12 @@ export default function TestYourWebsitePage() {
           />
           <FormControlLabel
             control={<Checkbox checked={consent} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setConsent(e.target.checked)} disabled={running} />}
-            label="I own this website or have permission to test it. (The test opens pages, types one search word if a search box exists, and toggles one checkbox back and forth. It never submits forms or clicks normal buttons.)"
+            label="I own this website or have permission to test it."
           />
+          <Typography variant="body2" color="text.secondary" sx={{ mt: "-8px !important", pl: { xs: 0, sm: 4 } }}>
+            Safe by design: the test opens pages, types one search word if a search box exists and toggles one checkbox
+            back and forth. It never submits forms, never clicks normal buttons and never downloads. Takes 2 to 5 minutes.
+          </Typography>
           <Stack direction="row" spacing={1.5}>
             <Button
               type="submit"
@@ -304,6 +370,45 @@ export default function TestYourWebsitePage() {
         )}
       </Paper>
 
+      {/* WHAT WE CHECK (before a run) */}
+      {!report && !running && (
+        <Section title="What we check" id="what">
+          <Typography color="text.secondary" sx={{ mb: 2 }}>
+            {TEST_CASES.length} checks in {Object.keys(AREAS).length} areas. You get a score out of 100, screenshots, a list of what to fix first with a
+            plain fix for each problem, and a report you can download or print.
+          </Typography>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
+            {(Object.keys(AREAS) as AreaKey[]).map((k) => {
+              const cases = TEST_CASES.filter((t) => t.area === k);
+              return (
+                <Paper key={k} variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                  <Typography component="h3" fontWeight={800}>
+                    {AREAS[k]} <Chip size="small" label={`${cases.length} checks`} variant="outlined" sx={{ ml: 0.5 }} />
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                    {AREA_ABOUT[k]}
+                  </Typography>
+                  <details style={{ marginTop: 8 }}>
+                    <summary style={{ cursor: "pointer", fontWeight: 600, fontSize: 14 }}>See the checks</summary>
+                    <Box component="ul" sx={{ pl: 2.5, mt: 1, mb: 0, fontSize: 14, "& li": { mb: 0.5 } }}>
+                      {cases.map((t) => (
+                        <li key={t.id}>
+                          <strong>{t.title}</strong>
+                          <Typography component="span" variant="body2" color="text.secondary">
+                            {" "}
+                            · pass when: {t.passWhen}
+                          </Typography>
+                        </li>
+                      ))}
+                    </Box>
+                  </details>
+                </Paper>
+              );
+            })}
+          </Box>
+        </Section>
+      )}
+
       {error && (
         <Alert severity="error" sx={{ mt: 2 }} role="alert">
           {error}
@@ -329,6 +434,9 @@ export default function TestYourWebsitePage() {
             <Button variant="outlined" sx={{ textTransform: "none" }} onClick={() => downloadBlob(new Blob([toMarkdown(report)], { type: "text/markdown;charset=utf-8" }), `website-report-${host}.md`)}>
               Download report (.md)
             </Button>
+            <Button variant="outlined" sx={{ textTransform: "none" }} onClick={copySummary}>
+              {copied ? "Copied ✓" : "Copy summary"}
+            </Button>
             <Button variant="outlined" sx={{ textTransform: "none" }} onClick={() => window.print()}>
               Print / save report as PDF
             </Button>
@@ -345,6 +453,13 @@ export default function TestYourWebsitePage() {
               </Button>
             )}
           </Stack>
+
+          {/* JUMP LINKS */}
+          <Box component="nav" aria-label="Report sections" className="no-print" sx={{ mt: 2, display: "flex", flexWrap: "wrap", gap: 1 }}>
+            {JUMPS.filter((j) => j.id !== "shots" || Object.values(report.images).some(Boolean)).map((j) => (
+              <Chip key={j.id} label={j.label} component="a" href={`#${j.id}`} clickable variant="outlined" />
+            ))}
+          </Box>
 
           {/* SUMMARY */}
           <Section title="Summary" id="sum">
@@ -364,6 +479,53 @@ export default function TestYourWebsitePage() {
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
               {report.counts.error} could not run. Score: pass = 1, warn = 0.5, fail or error = 0; skipped tests do not count.
             </Typography>
+            {prev && (
+              <Alert severity={report.score >= prev.score ? "success" : "warning"} sx={{ mt: 1.5 }}>
+                Last time on this browser ({new Date(prev.testedAt).toLocaleDateString()}): <strong>{prev.score}</strong> → now{" "}
+                <strong>{report.score}</strong>
+                {report.score === prev.score ? " (no change)" : report.score > prev.score ? ` (+${report.score - prev.score})` : ` (${report.score - prev.score})`}
+              </Alert>
+            )}
+          </Section>
+
+          {/* FIX THESE FIRST */}
+          <Section title="Fix these first" id="fixfirst">
+            {fixFirst.length ? (
+              <>
+                <Typography color="text.secondary" sx={{ mb: 1.5 }}>
+                  {fixFirst.filter((r) => r.status === "fail").length} failed and {fixFirst.filter((r) => r.status === "warn").length} warnings, most
+                  important first. Each has a plain fix.
+                </Typography>
+                <Box component="ol" sx={{ pl: 3, m: 0, "& > li": { mb: 1.5 } }}>
+                  {fixFirst.slice(0, 10).map((r) => (
+                    <li key={r.id}>
+                      <Chip size="small" label={`${STATUS_STYLE[r.status].icon} ${STATUS_STYLE[r.status].label}`} color={STATUS_STYLE[r.status].color} variant="outlined" sx={{ mr: 1 }} />
+                      <strong>{r.title}</strong>{" "}
+                      <Typography component="span" variant="body2" color="text.secondary">
+                        ({r.id} · {AREAS[r.area]})
+                      </Typography>
+                      {r.detail && (
+                        <Typography variant="body2" sx={{ mt: 0.5 }}>
+                          Found: {r.detail}
+                        </Typography>
+                      )}
+                      {FIX[r.id] && (
+                        <Typography variant="body2" sx={{ mt: 0.25 }}>
+                          <strong>Fix:</strong> {FIX[r.id]}
+                        </Typography>
+                      )}
+                    </li>
+                  ))}
+                </Box>
+                {fixFirst.length > 10 && (
+                  <Typography variant="body2" color="text.secondary">
+                    {fixFirst.length - 10} more in &quot;All test cases&quot; below (filter: Fail / Warn).
+                  </Typography>
+                )}
+              </>
+            ) : (
+              <Alert severity="success">Nothing failed or warned. Great work. Still test with a keyboard and a real phone.</Alert>
+            )}
           </Section>
 
           {/* AREAS */}

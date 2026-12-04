@@ -4,7 +4,7 @@
 // rb-container pages). layout.tsx wraps every route in it; it only acts on
 // routes listed in lib/home/tools.ts, so the home page is untouched.
 //
-//   Home › Vision AI                                  (breadcrumb)
+//   Home › OCR                                  (breadcrumb)
 //   [icon]  Text Reader (OCR)                         (the page's one <h1>)
 //           Text from any image                       (tagline)
 //           What it does, in 1–3 sentences            (summary)

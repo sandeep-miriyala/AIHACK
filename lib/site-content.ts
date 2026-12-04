@@ -30,7 +30,6 @@ export const SITE = {
       "https://hub.xerj.org/contributors/sandeepmiriyala03",
     ],
   },
-  sourceCode: "https://github.com/sandeep-miriyala/AIHACK",
 } as const;
 
 /** Developer resources: listed in llms.txt and the homepage Markdown. */
@@ -41,7 +40,6 @@ export const DEVELOPER_RESOURCES: { title: string; url: string; desc: string }[]
   { title: "YuktAI for Python (PyPI)", url: "https://pypi.org/project/yuktai/", desc: "pip install yuktai, for Django, Flask and FastAPI" },
   { title: "YuktAI for PHP (Packagist)", url: "https://packagist.org/packages/yuktishaalaa/yuktai", desc: "composer require yuktishaalaa/yuktai, for PHP, Laravel and WordPress" },
   { title: "YuktAI on plain HTML", url: "https://sandeep-miriyala.github.io/yuktai/#start", desc: "Add yuktai to any plain HTML page with one script tag" },
-  { title: "AksharaTantra source code", url: "https://github.com/sandeep-miriyala/AIHACK", desc: "Next.js source of this site" },
   { title: "XERJ Corpus Hub: sandeepmiriyala03", url: "https://hub.xerj.org/contributors/sandeepmiriyala03", desc: "Worked references from these projects that AI coding agents can retrieve" },
 ];
 
@@ -79,9 +77,10 @@ export const PAGES: SitePage[] = [
     summary: "An overview of yuktai, the open-source toolkit behind this site: the YuktAI Assistant, an accessibility engine, page tools, in-browser RAG, small AI agents, Yuktai Grid, yuktai UI components, icons and site languages, for Next.js, React and plain HTML.",
   },
   {
-    href: "/yuktai", title: "Yuktai live demos", group: "Yuktai", listed: true,
-    tagline: "Open-source toolkit, running in your browser",
-    summary: "Live demos of the @yuktishaalaa/yuktai functions: accessibility fixes, page Q&A, agents and the grid. Every demo calls the real library in the browser, with no server and no API keys.",
+    href: "/yuktai", title: "YuktAI Guides", group: "Yuktai", listed: true,
+    tagline: "Every YuktAI module, with live demos",
+    summary: "All 18 guides from the YuktAI docs site, on this site: the YuktAI Assistant, accessibility, Ask page, data grid, grid agents, page tools, Rust engines, MiRa Telugu fonts, Shubhalekha invitations, Next.js, Python, PHP, jQuery, icons and the function playground. Every demo runs the real library in your browser, with no server and no API keys.",
+    steps: ["Pick a guide below or from the Menu on any guide page.", "Try its live demo: change the options and watch it update.", "Copy the Next.js / React or plain HTML code shown under the demo."],
   },
   // ── Web Testing ──
   {
@@ -171,14 +170,14 @@ export const PAGES: SitePage[] = [
     summary: "A video walkthrough of AksharaTantra showing multilingual OCR and the other tools in use.",
   },
   // ── More (working pages that are not in the menu) ──
-  { href: "/rupantarcode", title: "RupantarCode", group: "More", listed: false, tagline: "Any code to Python", summary: "Convert Java, C#, JavaScript, TypeScript and SQL Server code to Python, offline, and download the .py file." },
-  { href: "/smsparser", title: "SMS Parser", group: "More", listed: false, tagline: "Bank SMS to CSV", summary: "Paste one or many bank SMS messages and see debits, credits and transfers parsed, with CSV export. Runs in the browser." },
-  { href: "/codeagent", title: ".NET Code Review", group: "More", listed: false, tagline: "Local rules only", summary: "Review .NET (C#) code against local rules in the browser, without sending code anywhere." },
-  { href: "/kyc", title: "AksharaKYC", group: "More", listed: false, tagline: "Document details reader", summary: "Read details from identity documents in the browser for KYC forms. Images stay on your device." },
-  { href: "/chess", title: "Chess", group: "More", listed: false, tagline: "Play chess", summary: "Play chess in the browser." },
-  { href: "/ipl", title: "IPL", group: "More", listed: false, tagline: "Cricket game", summary: "A cricket game drawn on canvas in the browser." },
-  { href: "/onecrdb", title: "OCR Database", group: "More", listed: false, tagline: "Saved OCR results", summary: "Browse and manage OCR results saved in this browser." },
-  { href: "/user", title: "User Directory", group: "More", listed: false, tagline: "Directory demo", summary: "A searchable user directory demo." },
+  { href: "/rupantarcode", title: "RupantarCode", group: "More", listed: true, tagline: "Any code to Python", summary: "Convert Java, C#, JavaScript, TypeScript and SQL Server code to Python, offline, and download the .py file." },
+  { href: "/smsparser", title: "SMS Parser", group: "More", listed: true, tagline: "Bank SMS to CSV", summary: "Paste one or many bank SMS messages and see debits, credits and transfers parsed, with CSV export. Runs in the browser." },
+  { href: "/codeagent", title: ".NET Code Review", group: "More", listed: true, tagline: "Local rules only", summary: "Review .NET (C#) code against local rules in the browser, without sending code anywhere." },
+  { href: "/kyc", title: "AksharaKYC", group: "More", listed: true, tagline: "Document details reader", summary: "Read details from identity documents in the browser for KYC forms. Images stay on your device." },
+  { href: "/chess", title: "Chess", group: "More", listed: true, tagline: "Play chess", summary: "Play chess in the browser." },
+  { href: "/ipl", title: "IPL", group: "More", listed: true, tagline: "Cricket game", summary: "A cricket game drawn on canvas in the browser." },
+  { href: "/onecrdb", title: "OCR Database", group: "OCR", listed: true, tagline: "Saved OCR results", summary: "Browse and manage OCR results saved in this browser." },
+  { href: "/user", title: "User Directory", group: "More", listed: true, tagline: "Directory demo", summary: "A searchable user directory demo." },
 ];
 
 const byPath = new Map(PAGES.map((p) => [normalizePath(p.href), p]));

@@ -6,6 +6,7 @@ import type { UiText } from "@yuktishaalaa/yuktai/experience";
 export const SITE_TEXT: UiText = {
   en: {
     chat: "Chat", classic: "Classic", voice: "Voice", homeStyle: "Home page style",
+    g_more: "More", g_guides: "Guides",
     g_yuktai: "Yuktai", g_webTesting: "Web Testing", g_vision: "OCR", g_language: "Language AI", g_create: "Create",
     hello: "What do you want to do today?",
     helloSub: "Ask about any tool on AksharaTantra. Answers come only from this site, found in your browser.",
@@ -27,6 +28,7 @@ export const SITE_TEXT: UiText = {
   },
   te: {
     chat: "చాట్", classic: "క్లాసిక్", voice: "వాయిస్", homeStyle: "హోమ్ పేజీ రూపం",
+    g_more: "మరిన్ని", g_guides: "గైడ్‌లు",
     g_yuktai: "యుక్తై", g_webTesting: "వెబ్ టెస్టింగ్", g_vision: "OCR", g_language: "భాషా AI", g_create: "తయారీ",
     hello: "ఈరోజు ఏం చేయాలనుకుంటున్నారు?",
     helloSub: "AksharaTantra లోని ఏ టూల్ గురించైనా అడగండి. జవాబులు ఈ సైట్ నుంచి మాత్రమే, మీ బ్రౌజర్‌లోనే వెతుకుతాం.",
@@ -48,6 +50,7 @@ export const SITE_TEXT: UiText = {
   },
   hi: {
     chat: "चैट", classic: "क्लासिक", voice: "आवाज़", homeStyle: "होम पेज का रूप",
+    g_more: "और", g_guides: "गाइड",
     g_yuktai: "युक्तै", g_webTesting: "वेब टेस्टिंग", g_vision: "OCR", g_language: "भाषा AI", g_create: "बनाएँ",
     hello: "आज आप क्या करना चाहते हैं?",
     helloSub: "AksharaTantra के किसी भी टूल के बारे में पूछें। जवाब सिर्फ़ इसी साइट से, आपके ब्राउज़र में ढूँढे जाते हैं।",
@@ -69,6 +72,7 @@ export const SITE_TEXT: UiText = {
   },
   ta: {
     chat: "அரட்டை", classic: "வழக்கம்", voice: "குரல்", homeStyle: "முகப்புப் பக்க வடிவம்",
+    g_more: "மேலும்", g_guides: "வழிகாட்டிகள்",
     g_vision: "OCR", g_language: "மொழி AI", g_create: "உருவாக்கு", g_webTesting: "வலை சோதனை",
     hello: "இன்று என்ன செய்ய விரும்புகிறீர்கள்?",
     helloSub: "AksharaTantra-வின் எந்தக் கருவியைப் பற்றியும் கேளுங்கள். பதில்கள் இந்தத் தளத்திலிருந்து மட்டும், உங்கள் உலாவியில்.",
@@ -80,6 +84,7 @@ export const SITE_TEXT: UiText = {
   },
   kn: {
     chat: "ಚಾಟ್", classic: "ಕ್ಲಾಸಿಕ್", voice: "ಧ್ವನಿ", homeStyle: "ಮುಖಪುಟದ ರೂಪ",
+    g_more: "ಇನ್ನಷ್ಟು", g_guides: "ಮಾರ್ಗದರ್ಶಿಗಳು",
     g_vision: "OCR", g_language: "ಭಾಷಾ AI", g_create: "ರಚಿಸಿ", g_webTesting: "ವೆಬ್ ಪರೀಕ್ಷೆ",
     hello: "ಇಂದು ಏನು ಮಾಡಬೇಕೆಂದಿದ್ದೀರಿ?",
     helloSub: "AksharaTantra ದ ಯಾವುದೇ ಸಾಧನದ ಬಗ್ಗೆ ಕೇಳಿ. ಉತ್ತರಗಳು ಈ ತಾಣದಿಂದ ಮಾತ್ರ, ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ.",
@@ -91,6 +96,7 @@ export const SITE_TEXT: UiText = {
   },
   ml: {
     chat: "ചാറ്റ്", classic: "ക്ലാസിക്", voice: "ശബ്ദം", homeStyle: "ഹോം പേജ് രൂപം",
+    g_more: "കൂടുതൽ", g_guides: "ഗൈഡുകൾ",
     g_vision: "OCR", g_language: "ഭാഷാ AI", g_create: "നിർമ്മിക്കുക", g_webTesting: "വെബ് ടെസ്റ്റിംഗ്",
     hello: "ഇന്ന് എന്താണ് ചെയ്യേണ്ടത്?",
     helloSub: "AksharaTantra-യിലെ ഏത് ടൂളിനെക്കുറിച്ചും ചോദിക്കൂ. ഉത്തരങ്ങൾ ഈ സൈറ്റിൽ നിന്ന് മാത്രം, നിങ്ങളുടെ ബ്രൗസറിൽ തന്നെ.",
@@ -102,6 +108,7 @@ export const SITE_TEXT: UiText = {
   },
   bn: {
     chat: "চ্যাট", classic: "ক্লাসিক", voice: "কণ্ঠ", homeStyle: "হোম পেজের রূপ",
+    g_more: "আরও", g_guides: "গাইড",
     g_vision: "OCR", g_language: "ভাষা AI", g_create: "তৈরি করুন", g_webTesting: "ওয়েব টেস্টিং",
     hello: "আজ আপনি কী করতে চান?",
     helloSub: "AksharaTantra-র যেকোনো টুল নিয়ে জিজ্ঞেস করুন। উত্তর শুধু এই সাইট থেকে, আপনার ব্রাউজারেই।",
@@ -115,7 +122,7 @@ export const SITE_TEXT: UiText = {
 
 /** Navbar group name → text key */
 export const GROUP_KEY: Record<string, string> = {
-  "Yuktai": "g_yuktai", "Web Testing": "g_webTesting", "OCR": "g_vision", "Language AI": "g_language", "Create": "g_create",
+  "Yuktai": "g_yuktai", "Web Testing": "g_webTesting", "OCR": "g_vision", "Language AI": "g_language", "Create": "g_create", "More": "g_more", "Guides": "g_guides",
 };
 
 /** Speech recognition / synthesis language for each site language */

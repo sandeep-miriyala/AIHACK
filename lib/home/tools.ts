@@ -43,11 +43,11 @@ const EXTRA: Record<string, { icon: IconName; tags: string[]; tone: Tone; badge?
   "/chess":             { icon: "target", tags: ["game"], tone: "sky" },
   "/ipl":               { icon: "trophy", tags: ["game", "canvas"], tone: "sky" },
   "/onecrdb":           { icon: "storage", tags: ["saved OCR"], tone: "sky" },
-  "/Ocrwork":           { icon: "tools", tags: ["OCR settings"], tone: "sky" },
+  "/Ocrwork":           { icon: "documentScanner", tags: ["PDF in, PDF out", "32+ languages", "editor"], tone: "saffron", badge: "new" },
   "/user":              { icon: "users", tags: ["demo"], tone: "sky" },
 };
 
-export const GROUP_ORDER = ["Yuktai", "Web Testing", "Vision AI", "Language AI", "Create", "More"] as const;
+export const GROUP_ORDER = ["Yuktai", "Web Testing", "OCR", "Language AI", "Create", "More"] as const;
 
 export const TOOLS: Tool[] = PAGES.filter((p) => p.href !== "/").map((p) => {
   const x = EXTRA[p.href] ?? { icon: "spark" as IconName, tags: [], tone: "sky" as Tone };

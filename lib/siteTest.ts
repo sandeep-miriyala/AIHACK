@@ -4,6 +4,8 @@
 // Pure TypeScript (no Node or browser APIs), so the API route, the page and unit tests can all import it.
 // Nothing here stores data.
 
+import { AREA_PRIORITY, FIX } from "./siteTestFixes";
+
 /* ================================================================== */
 /* Types                                                               */
 /* ================================================================== */
@@ -908,6 +910,15 @@ export function toMarkdown(r: FullReport): string {
   L.push("## Areas", "", "| Area | Score | Pass | Warn | Fail | Skip | Error |", "| --- | --- | --- | --- | --- | --- | --- |");
   for (const a of r.areas) L.push(`| ${a.label} | ${a.score} | ${a.counts.pass} | ${a.counts.warn} | ${a.counts.fail} | ${a.counts.skip} | ${a.counts.error} |`);
   L.push("", "_Score: pass = 1, warn = 0.5, fail or error = 0; skipped cases do not count._", "");
+
+  const todo = r.results
+    .filter((t) => (t.status === "fail" || t.status === "warn") && t.area !== "SF")
+    .sort((a, b) => (a.status === "fail" ? 0 : 100) + AREA_PRIORITY.indexOf(a.area) - ((b.status === "fail" ? 0 : 100) + AREA_PRIORITY.indexOf(b.area)));
+  if (todo.length) {
+    L.push("## Fix these first", "");
+    todo.forEach((t, i) => L.push(`${i + 1}. **${t.title}** (${t.id}, ${STATUS_WORD[t.status]}): ${FIX[t.id] ?? esc(t.detail)}`));
+    L.push("");
+  }
 
   L.push("## All test cases", "", "| ID | Test | Result | Detail |", "| --- | --- | --- | --- |");
   for (const t of r.results) L.push(`| ${t.id} | ${esc(t.title)} | ${STATUS_WORD[t.status]} | ${esc(t.detail)} |`);
