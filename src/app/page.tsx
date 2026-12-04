@@ -27,6 +27,8 @@ import ToolExplorer from "@/components/home/ToolExplorer";
 import YuktaiFeatures from "@/components/home/YuktaiFeatures";
 import IconWall from "@/components/home/IconWall";
 import GuidesGrid from "@/components/home/GuidesGrid";
+import NumbersBand, { type Stat } from "@/components/home/NumbersBand";
+import OwnPackages from "@/components/home/OwnPackages";
 import YIcon from "@/components/home/YIcon";
 
 const LINKS = {
@@ -62,6 +64,27 @@ const STACK: { name: string; why: string }[] = [
 ];
 
 const MENU_COUNT = TOOLS.filter((t) => t.inMenu).length;
+
+// The six things AksharaTantra does, as big tiles in the hero
+const DOES: { icon: IconName; title: string; text: string; href?: string; mode?: "chat" }[] = [
+  { icon: "documentScanner", title: "Read", text: "Photos, scans, PDFs and handwriting to text, 34+ languages", href: "/OCR" },
+  { icon: "speaker", title: "Speak", text: "Any text read aloud in 30+ languages, download the audio", href: "/voice" },
+  { icon: "chat", title: "Ask", text: "Questions answered from this site, by typing or by voice", mode: "chat" },
+  { icon: "grid", title: "Analyse", text: "10 lakh rows asked in plain English, with Rust search", href: "/staffdirectory" },
+  { icon: "palette", title: "Create", text: "Posters, certificates, e-books and a Panchanga calendar", href: "/posters" },
+  { icon: "factCheck", title: "Test", text: "59 checks on any website: accessibility, links, speed", href: "/test-your-website" },
+];
+
+const STATS: Stat[] = [
+  { value: 34, suffix: "+", label: "OCR languages", icon: "globe" },
+  { value: TOOLS.length, label: "tools on this site", icon: "tools" },
+  { value: 18, label: "YuktAI modules", icon: "book" },
+  { value: 8, label: "own packages", icon: "layout" },
+  { value: 163, label: "icons", icon: "star" },
+  { value: 1000000, label: "rows in the grid demo", icon: "grid" },
+  { value: 7, label: "menu languages", icon: "text" },
+  { value: 0, label: "bytes uploaded to read a page", icon: "lock" },
+];
 
 // "Show me in 2 minutes": the five things to open, in order (interviews, demos)
 const TOUR: { icon: IconName; title: string; text: string; href?: string; mode?: "chat" | "voice"; cta: string }[] = [
@@ -114,37 +137,51 @@ export default function HomePage() {
                   <a href="#tour" className="lp-btn"><YIcon name="play" size={18} /> 2-minute tour</a>
                   <button type="button" className="lp-btn" onClick={() => go("voice")}><YIcon name="mic" size={18} /> Ask by voice</button>
                 </div>
-                <ul className="lp-proof" aria-label="At a glance">
-                  <li><b>34+</b> OCR languages</li>
-                  <li><b>{TOOLS.length}</b> tools</li>
-                  <li><b>18</b> YuktAI modules</li>
-                  <li><b>0</b> bytes uploaded</li>
-                </ul>
                 <p className="lp-shown">Shown at Bhashini Hackathon 2026 · UN Open Source Week 2026</p>
               </div>
 
-              {/* A page, read: the idea of the project in one picture */}
-              <figure className="lp-demo" aria-label="Example: a Telugu line read from a scanned page">
-                <div className="lp-demo__scan">
-                  <span className="lp-demo__label"><YIcon name="image" size={16} /> scanned page</span>
-                  <p className="lp-demo__ink" lang="te">శ్రీరామ రక్షా సర్వ జగద్రక్షా</p>
-                  <span className="lp-demo__beam" aria-hidden="true" />
-                </div>
-                <div className="lp-demo__arrow" aria-hidden="true"><YIcon name="arrowDown" size={22} /></div>
-                <div className="lp-demo__out">
-                  <span className="lp-demo__label"><YIcon name="text" size={16} /> text · Telugu · 99%</span>
-                  <p lang="te">శ్రీరామ రక్షా సర్వ జగద్రక్షా</p>
-                  <div className="lp-demo__row">
-                    <span><YIcon name="speaker" size={16} /> Listen</span>
-                    <span><YIcon name="copy" size={16} /> Copy</span>
-                    <span><YIcon name="book" size={16} /> E-book</span>
-                  </div>
-                </div>
-                <figcaption>0 bytes uploaded · works offline</figcaption>
-              </figure>
+              {/* What it does: six big tiles */}
+              <ul className="lp-does" aria-label="What AksharaTantra does">
+                {DOES.map((d) => (
+                  <li key={d.title}>
+                    {d.href ? (
+                      <Link href={d.href} className="lp-do">
+                        <span className="lp-do__icon"><YIcon name={d.icon} size={26} /></span>
+                        <span className="lp-do__title">{d.title}</span>
+                        <span className="lp-do__text">{d.text}</span>
+                      </Link>
+                    ) : (
+                      <button type="button" className="lp-do" onClick={() => go(d.mode!)}>
+                        <span className="lp-do__icon"><YIcon name={d.icon} size={26} /></span>
+                        <span className="lp-do__title">{d.title}</span>
+                        <span className="lp-do__text">{d.text}</span>
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         )}
+
+        {/* ═══════════ NUMBERS ═══════════ */}
+        <section className="lp-numbers-band" aria-labelledby="numbers-h">
+          <div className="lp-wrap">
+            <h2 id="numbers-h" className="sr-only">AksharaTantra in numbers</h2>
+            <NumbersBand stats={STATS} />
+          </div>
+        </section>
+
+        {/* ═══════════ OWN PACKAGES ═══════════ */}
+        <section id="packages" className="lp-wrap lp-section" aria-labelledby="pkg-h">
+          <p className="lp-label">our own packages</p>
+          <h2 id="pkg-h" className="lp-h2">Everything here runs on YuktAI. You can install it too.</h2>
+          <p className="lp-text">
+            Eight packages, written and published by me: npm, PyPI, crates.io, Composer and a single-file app.
+            Versions are read live from each registry.
+          </p>
+          <OwnPackages />
+        </section>
 
         {/* ═══════════ 2-MINUTE TOUR ═══════════ */}
         <section id="tour" className="lp-wrap lp-section" aria-labelledby="tour-h">
@@ -185,12 +222,6 @@ export default function HomePage() {
                   <p>{p.text}</p>
                 </li>
               ))}
-            </ul>
-            <ul className="lp-numbers" aria-label="At a glance">
-              <li><b>{TOOLS.length}</b><span>tools ({MENU_COUNT} in the menu)</span></li>
-              <li><b>34+</b><span>OCR languages</span></li>
-              <li><b>7</b><span>menu languages</span></li>
-              <li><b>0</b><span>API keys or sign-ups</span></li>
             </ul>
           </section>
         </Reveal>
