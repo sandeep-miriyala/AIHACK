@@ -1,0 +1,1252 @@
+{
+  "$schema": "https://webreel.dev/schema/v1.json",
+  "outDir": "public/videos/",
+  "baseUrl": "http://localhost:3000",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "defaultDelay": 500,
+  "videos": {
+    "staffdirectory": {
+      "url": "/staffdirectory?tour=1",
+      "output": "staffdirectory.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "about": {
+      "url": "/about?tour=1",
+      "output": "about.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "yuktai": {
+      "url": "/yuktai?tour=1",
+      "output": "yuktai.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "test-your-website": {
+      "url": "/test-your-website?tour=1",
+      "output": "test-your-website.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "click",
+          "selector": "input[inputmode=url]",
+          "delay": 300
+        },
+        {
+          "action": "type",
+          "text": "https://example.com",
+          "delay": 900
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "ocrwork": {
+      "url": "/Ocrwork?tour=1",
+      "output": "ocrwork.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "aksharadrishti": {
+      "url": "/aksharadrishti?tour=1",
+      "output": "aksharadrishti.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "ocr": {
+      "url": "/OCR?tour=1",
+      "output": "ocr.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "ocreng": {
+      "url": "/ocreng?tour=1",
+      "output": "ocreng.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "upload": {
+      "url": "/upload?tour=1",
+      "output": "upload.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "voice": {
+      "url": "/voice?tour=1",
+      "output": "voice.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "click",
+          "selector": "textarea",
+          "delay": 300
+        },
+        {
+          "action": "type",
+          "text": "నమస్కారం. అక్షరతంత్రకు స్వాగతం.",
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "sanskrit": {
+      "url": "/Sanskrit?tour=1",
+      "output": "sanskrit.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "vedha": {
+      "url": "/vedha?tour=1",
+      "output": "vedha.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "kosha": {
+      "url": "/kosha?tour=1",
+      "output": "kosha.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "posters": {
+      "url": "/posters?tour=1",
+      "output": "posters.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "badge": {
+      "url": "/badge?tour=1",
+      "output": "badge.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "ebook": {
+      "url": "/ebook?tour=1",
+      "output": "ebook.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "calendarpage": {
+      "url": "/calendarpage?tour=1",
+      "output": "calendarpage.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__how:not(.at-module__tech):not(.at-module__demo) > summary",
+          "delay": 2200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "media": {
+      "url": "/Media?tour=1",
+      "output": "media.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "rupantarcode": {
+      "url": "/rupantarcode?tour=1",
+      "output": "rupantarcode.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "smsparser": {
+      "url": "/smsparser?tour=1",
+      "output": "smsparser.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "codeagent": {
+      "url": "/codeagent?tour=1",
+      "output": "codeagent.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "kyc": {
+      "url": "/kyc?tour=1",
+      "output": "kyc.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "chess": {
+      "url": "/chess?tour=1",
+      "output": "chess.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "ipl": {
+      "url": "/ipl?tour=1",
+      "output": "ipl.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "onecrdb": {
+      "url": "/onecrdb?tour=1",
+      "output": "onecrdb.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    },
+    "user": {
+      "url": "/user?tour=1",
+      "output": "user.webm",
+      "fps": 20,
+      "quality": 35,
+      "thumbnail": {
+        "time": 4
+      },
+      "steps": [
+        {
+          "action": "wait",
+          "selector": ".at-module__title",
+          "timeout": 20000
+        },
+        {
+          "action": "pause",
+          "ms": 1000
+        },
+        {
+          "action": "moveTo",
+          "selector": ".at-module__title",
+          "delay": 1200
+        },
+        {
+          "action": "moveTo",
+          "selector": "details.at-module__tech > summary",
+          "delay": 2400
+        },
+        {
+          "action": "scroll",
+          "y": 450,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": 500,
+          "delay": 1500
+        },
+        {
+          "action": "scroll",
+          "y": -2000,
+          "delay": 1000
+        }
+      ]
+    }
+  }
+}

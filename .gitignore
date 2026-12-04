@@ -49,3 +49,6 @@ icons-review.html
 icons-scan.csv
 icons-report.csv
 unused-report.txt
+
+# webreel work files (frames, raw recordings)
+.webreel/

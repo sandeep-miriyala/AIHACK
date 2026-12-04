@@ -1,0 +1,77 @@
+# Demo videos for every tool page — Actions → "Demo videos" → Run workflow.
+# Builds the site, records a short silent video per page with webreel (Vercel Labs),
+# and opens a Pull Request with public/videos. Watch them in "Files changed", then Merge.
+# No API keys, no secrets. Re-run after changing a page to refresh its video.
+name: Demo videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Only these videos (optional, space separated, e.g. ocrwork voice). Empty = all pages"
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+
+      # Telugu, Devanagari, Tamil … so Indic text in the videos is not broken boxes
+      - name: Indic fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-core fonts-noto-ui-core
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Build and start the site
+        run: |
+          npm run build
+          (npx next start -p 3000 > next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 2; done
+          curl -sf http://localhost:3000/ >/dev/null
+
+      - name: Install webreel browser
+        run: |
+          npx --yes webreel@0.1.4 install
+          # webreel starts Chrome with --enable-begin-frame-control; on machines without a GPU
+          # screenshots can then hang. A tiny wrapper drops that one flag.
+          BIN=$(ls -d ~/.webreel/bin/chrome-headless-shell/*/chrome-headless-shell | head -1)
+          mv "$BIN" "$BIN.real"
+          printf '%s\n' '#!/bin/bash' 'args=()' 'for a in "$@"; do [ "$a" = "--enable-begin-frame-control" ] || args+=("$a"); done' "exec \"$BIN.real\" \"\${args[@]}\"" > "$BIN"
+          chmod +x "$BIN"
+
+      - name: Record
+        run: |
+          node scripts/webreel-config.mjs
+          npx --yes webreel@0.1.4 record ${{ inputs.pages }}
+          node scripts/videos-manifest.mjs
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain public/videos)" ]; then echo "No new videos"; exit 0; fi
+          BR="demo-videos-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add public/videos
+          git commit -m "Demo videos: $(ls public/videos/*.webm | wc -l) pages"
+          git push origin "$BR"
+          gh pr create --base master --head "$BR" \
+            --title "Demo videos ($(date +%d-%m-%Y))" \
+            --body "Watch each video in Files changed. Delete any that look wrong, then Merge." \
+          || echo "Could not open a PR. Turn on Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests', or open one from branch $BR."

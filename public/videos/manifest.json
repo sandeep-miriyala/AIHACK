@@ -1,0 +1,108 @@
+{
+  "videos": {
+    "about": {
+      "file": "/videos/about.webm",
+      "poster": "/videos/about.jpg"
+    },
+    "aksharadrishti": {
+      "file": "/videos/aksharadrishti.webm",
+      "poster": "/videos/aksharadrishti.jpg"
+    },
+    "badge": {
+      "file": "/videos/badge.webm",
+      "poster": "/videos/badge.jpg"
+    },
+    "calendarpage": {
+      "file": "/videos/calendarpage.webm",
+      "poster": "/videos/calendarpage.jpg"
+    },
+    "chess": {
+      "file": "/videos/chess.webm",
+      "poster": "/videos/chess.jpg"
+    },
+    "codeagent": {
+      "file": "/videos/codeagent.webm",
+      "poster": "/videos/codeagent.jpg"
+    },
+    "ebook": {
+      "file": "/videos/ebook.webm",
+      "poster": "/videos/ebook.jpg"
+    },
+    "ipl": {
+      "file": "/videos/ipl.webm",
+      "poster": "/videos/ipl.jpg"
+    },
+    "kosha": {
+      "file": "/videos/kosha.webm",
+      "poster": "/videos/kosha.jpg"
+    },
+    "kyc": {
+      "file": "/videos/kyc.webm",
+      "poster": "/videos/kyc.jpg"
+    },
+    "media": {
+      "file": "/videos/media.webm",
+      "poster": "/videos/media.jpg"
+    },
+    "ocr": {
+      "file": "/videos/ocr.webm",
+      "poster": "/videos/ocr.jpg"
+    },
+    "ocreng": {
+      "file": "/videos/ocreng.webm",
+      "poster": "/videos/ocreng.jpg"
+    },
+    "ocrwork": {
+      "file": "/videos/ocrwork.webm",
+      "poster": "/videos/ocrwork.jpg"
+    },
+    "onecrdb": {
+      "file": "/videos/onecrdb.webm",
+      "poster": "/videos/onecrdb.jpg"
+    },
+    "posters": {
+      "file": "/videos/posters.webm",
+      "poster": "/videos/posters.jpg"
+    },
+    "rupantarcode": {
+      "file": "/videos/rupantarcode.webm",
+      "poster": "/videos/rupantarcode.jpg"
+    },
+    "sanskrit": {
+      "file": "/videos/sanskrit.webm",
+      "poster": "/videos/sanskrit.jpg"
+    },
+    "smsparser": {
+      "file": "/videos/smsparser.webm",
+      "poster": "/videos/smsparser.jpg"
+    },
+    "staffdirectory": {
+      "file": "/videos/staffdirectory.webm",
+      "poster": "/videos/staffdirectory.jpg"
+    },
+    "test-your-website": {
+      "file": "/videos/test-your-website.webm",
+      "poster": "/videos/test-your-website.jpg"
+    },
+    "upload": {
+      "file": "/videos/upload.webm",
+      "poster": "/videos/upload.jpg"
+    },
+    "user": {
+      "file": "/videos/user.webm",
+      "poster": "/videos/user.jpg"
+    },
+    "vedha": {
+      "file": "/videos/vedha.webm",
+      "poster": "/videos/vedha.jpg"
+    },
+    "voice": {
+      "file": "/videos/voice.webm",
+      "poster": "/videos/voice.jpg"
+    },
+    "yuktai": {
+      "file": "/videos/yuktai.webm",
+      "poster": "/videos/yuktai.jpg"
+    }
+  }
+}

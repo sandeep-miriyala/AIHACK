@@ -2987,6 +2987,13 @@ html[data-motion="off"] .at-voice-mic.is-listening { animation: none; }
 .at-module__how summary { min-height: 40px; display: inline-flex; align-items: center; font-weight: 700; color: var(--primary); cursor: pointer; }
 .at-module__how summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
 .at-module__how ol { margin: 4px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; line-height: 1.7; }
+/* "Watch a short demo" and "Tech behind this page" (lib/home/techStack.ts) */
+.at-module__demo video { display: block; width: 100%; max-width: 820px; margin-top: 8px; border-radius: 12px; border: 1px solid var(--border); background: #000; aspect-ratio: 16 / 10; }
+.at-module__tech ul { margin: 6px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; line-height: 1.7; }
+.at-module__tech li { list-style: disc; }
+.at-module__runs { display: inline-block; margin: 6px 0 0; padding: 3px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: var(--surface); border: 1px solid var(--border); color: var(--foreground); }
+.at-module__runs--browser { border-color: #16a34a; }
+.at-module__note { margin: 8px 0 0; font-size: .85rem; color: var(--muted-text); }
 .at-module__body { max-width: var(--module-w); margin: 0 auto; padding: 24px 24px 64px; }
 /* pages' own <main> / containers: no extra side gutters inside the frame */
 .at-module__body > main, .at-module__body > div > main { padding-left: 0; padding-right: 0; }

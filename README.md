@@ -704,3 +704,28 @@ The frontend defaults to that local API in development and `/api/main` in
 production. Set `NEXT_PUBLIC_RAG_API` only when using a separate API host. The
 Vercel function configuration excludes unrelated OCR and session assets to
 reduce its bundle size.
+
+## Demo videos and "Tech behind this page"
+
+Every tool page (the frame in `components/ModuleFrame.tsx`) has two folded sections under "How to use":
+
+- **▶ Watch a short demo**: a silent screen recording of the page, made with
+  [webreel](https://github.com/vercel-labs/webreel) (Vercel Labs). Shown only when
+  `public/videos/manifest.json` lists a video for the page.
+- **Tech behind this page**: what the page is built with and where it runs (your browser or our
+  server), from `lib/home/techStack.ts`. Add a line there when a page gets a new library or API.
+
+Open any page with `?tour=1` to see both sections open.
+
+**Refresh the videos** (no API keys): GitHub → Actions → **Demo videos** → Run workflow
+(optional: only some pages, e.g. `ocrwork voice`). It builds the site, records one video per page,
+and opens a Pull Request. Watch them in "Files changed", delete any that look wrong, then Merge.
+
+On your own computer:
+
+```
+npm run build && npx next start -p 3000
+node scripts/webreel-config.mjs
+npx webreel@0.1.4 record
+node scripts/videos-manifest.mjs
+```
